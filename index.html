@@ -3,1129 +3,994 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Lefèvre & Associés — Cabinet d'Avocats Paris</title>
-  <meta name="description" content="Lefèvre & Associés — Cabinet d'avocats à Paris. Droit des affaires, droit pénal, droit immobilier, droit de la famille. Excellence juridique depuis 1998."/>
+  <title>Moreau &amp; Associés — Cabinet d'Avocats Paris</title>
+  <meta name="description" content="Moreau &amp; Associés — Cabinet d'avocats à Paris. Excellence juridique depuis 2001."/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,500;1,700&family=DM+Sans:wght@200;300;400;500;600&display=swap" rel="stylesheet"/>
-
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <style>
-    /* ── TOKENS ─────────────────────────────────── */
-    :root {
-      --black:   #0A0A0E;
-      --dark:    #111116;
-      --dark2:   #18181F;
-      --red:     #B91414;
-      --red-l:   #D42020;
-      --red-dim: #7A0E0E;
-      --stone:   #C8B89A;
-      --cream:   #F8F5F0;
-      --warm:    #F0EBE3;
-      --white:   #FFFFFF;
-      --ink:     #1C1C24;
-      --mid:     #5C5C70;
-      --soft:    #9898AA;
-      --ease:    cubic-bezier(.25,.46,.45,.94);
-      --eout:    cubic-bezier(.16,1,.3,1);
+    :root{
+      --cream:#FAFAF7;--navy:#1B3A6B;--navy-d:#142d52;
+      --gold:#C9A84C;--gold-l:#d4b660;
+      --white:#FFFFFF;--ink:#1a1a2e;--mid:#5a6070;--soft:#9098a8;
+      --border:rgba(27,58,107,.08);
+      --r:16px;--rb:50px;
+      --ease:cubic-bezier(.25,.46,.45,.94);--eout:cubic-bezier(.16,1,.3,1);
     }
-
     *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
     html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
-    body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;cursor:none;}
+    body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;cursor:none;}
     img{display:block;max-width:100%;height:auto;}
     a{text-decoration:none;color:inherit;}
     ul{list-style:none;}
-    button{font-family:inherit;cursor:pointer;border:none;background:none;}
+    button{font-family:inherit;cursor:none;border:none;background:none;}
 
-    /* ── CURSOR ─────────────────────────────────── */
-    #c1{width:8px;height:8px;background:var(--red);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;will-change:transform;}
-    #c2{width:34px;height:34px;border:1.5px solid var(--red);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;opacity:.5;will-change:transform;transition:opacity .3s,transform .15s;}
-    .ch #c2{opacity:.9;border-color:var(--red-l);}
+    /* ── CURSOR ── */
+    #cur{pointer-events:none;position:fixed;z-index:9999;top:0;left:0;width:8px;height:8px;background:var(--gold);border-radius:50%;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s,opacity .25s;will-change:transform;}
+    #cur.hov{width:22px;height:22px;background:transparent;border:1.5px solid var(--gold);opacity:.7;}
+    @media(max-width:768px){body{cursor:auto;}#cur{display:none;}}
 
-    /* ── LOADER ─────────────────────────────────── */
-    #load{
-      position:fixed;inset:0;background:var(--black);z-index:9000;
-      display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;
-      transition:opacity .65s var(--ease),visibility .65s;
-    }
-    #load.out{opacity:0;visibility:hidden;}
-    .ld-logo{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--white);letter-spacing:.12em;text-transform:uppercase;}
-    .ld-bar{width:0;height:2px;background:var(--red);animation:ldBar 1.7s var(--eout) .1s forwards;}
-    .ld-sub{font-size:.65rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.28);opacity:0;animation:fIn .5s ease 1.2s forwards;}
-    @keyframes ldBar{to{width:180px}}
-    @keyframes fIn{to{opacity:1}}
+    /* ── PROGRESS BAR ── */
+    #pbar{position:fixed;top:0;left:0;height:2.5px;background:var(--gold);z-index:9000;width:0%;transition:width .1s linear;pointer-events:none;}
 
-    /* ── NAV ─────────────────────────────────────── */
-    #nav{
-      position:fixed;top:0;left:0;width:100%;z-index:800;
-      padding:28px 64px;display:flex;align-items:center;justify-content:space-between;
-      transition:padding .4s var(--ease),background .4s,box-shadow .4s;
-    }
-    #nav.s{background:rgba(10,10,14,.97);backdrop-filter:blur(20px);padding:16px 64px;box-shadow:0 2px 40px rgba(0,0,0,.5);}
+    /* ── BACK TO TOP ── */
+    #btt{position:fixed;bottom:36px;right:36px;z-index:700;width:44px;height:44px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(12px);transition:opacity .4s var(--ease),transform .4s var(--ease),background .3s;box-shadow:0 8px 24px rgba(27,58,107,.18);}
+    #btt.vis{opacity:1;transform:translateY(0);}
+    #btt:hover{background:var(--gold);}
+    #btt svg{width:16px;height:16px;stroke:var(--white);fill:none;stroke-width:2;stroke-linecap:round;transition:stroke .3s;}
+    #btt:hover svg{stroke:var(--navy);}
 
-    .n-logo{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;letter-spacing:.04em;color:var(--white);}
-    .n-logo em{font-style:normal;color:var(--red);}
-
+    /* ── NAV ── */
+    #nav{position:fixed;top:0;left:0;width:100%;z-index:800;padding:26px 72px;display:flex;align-items:center;justify-content:space-between;transition:padding .4s var(--ease),background .4s,box-shadow .4s;background:linear-gradient(to bottom,rgba(20,45,82,.55) 0%,rgba(20,45,82,0) 100%);}
+    #nav.s{background:rgba(250,250,247,.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:16px 72px;box-shadow:0 1px 0 rgba(27,58,107,.07);}
+    .n-logo{display:flex;align-items:center;gap:11px;font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;letter-spacing:.02em;color:var(--white);transition:color .4s;}
+    .n-logo em{font-style:normal;color:var(--gold);}
+    .n-logo-svg{width:26px;height:20px;flex-shrink:0;stroke:var(--white);transition:stroke .4s;}
+    #nav.s .n-logo-svg{stroke:var(--navy);}
+    #nav.s .n-logo{color:var(--navy);}
     .n-links{display:flex;gap:40px;}
-    .n-links a{font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.65);position:relative;transition:color .3s;}
-    .n-links a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:1.5px;background:var(--red);transition:width .35s var(--ease);}
+    .n-links a{font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7);position:relative;transition:color .3s;}
+    .n-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .35s var(--ease);}
     .n-links a:hover{color:var(--white);}
     .n-links a:hover::after{width:100%;}
+    #nav.s .n-links a{color:var(--mid);}
+    #nav.s .n-links a:hover{color:var(--navy);}
+    .n-cta{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);background:var(--gold);padding:12px 28px;border-radius:var(--rb);transition:background .3s,transform .3s,box-shadow .3s;}
+    .n-cta:hover{background:var(--gold-l);transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,168,76,.3);}
+    .n-burger{display:none;flex-direction:column;gap:5px;cursor:none;padding:4px;}
+    .n-burger span{display:block;width:24px;height:1.5px;background:var(--white);transition:.35s var(--ease);}
+    #nav.s .n-burger span{background:var(--navy);}
 
-    .n-cta{font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--white);background:var(--red);padding:11px 26px;transition:background .3s,transform .3s;}
-    .n-cta:hover{background:var(--red-l);transform:translateY(-1px);}
-
-    .n-burger{display:none;flex-direction:column;gap:6px;cursor:pointer;}
-    .n-burger span{display:block;width:26px;height:1.5px;background:var(--white);transition:.35s var(--ease);}
-
-    /* ── MOBILE DRAWER ───────────────────────────── */
-    #drawer{
-      position:fixed;inset:0;background:var(--black);z-index:700;
-      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:38px;
-      opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s;
-    }
+    /* ── DRAWER ── */
+    #drawer{position:fixed;inset:0;background:var(--navy);z-index:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s;}
     #drawer.o{opacity:1;visibility:visible;}
-    #drawer a{font-family:'Playfair Display',serif;font-size:2.4rem;font-style:italic;color:rgba(255,255,255,.7);transition:color .3s;}
-    #drawer a:hover{color:var(--red);}
+    #drawer a{font-family:'Playfair Display',serif;font-size:2.4rem;font-style:italic;color:rgba(255,255,255,.6);transition:color .3s;}
+    #drawer a:hover{color:var(--gold);}
 
-    /* ── HERO ─────────────────────────────────────── */
-    #hero{
-      min-height:100vh;
-      display:grid;grid-template-columns:1fr 1fr;
-      position:relative;overflow:hidden;
-    }
-
-    /* Left dark panel */
-    .h-left{
-      background:var(--black);
-      display:flex;flex-direction:column;justify-content:flex-end;
-      padding:120px 64px 80px;
-      position:relative;overflow:hidden;
-    }
-
-    /* Big decorative letter */
-    .h-deco{
-      position:absolute;top:-40px;left:-20px;
-      font-family:'Playfair Display',serif;
-      font-size:32vw;font-weight:900;
-      color:rgba(255,255,255,.025);
-      line-height:1;pointer-events:none;user-select:none;
-      transform:translateX(-10%);
-    }
-
-    /* Red vertical stripe */
-    .h-stripe{
-      position:absolute;top:0;right:0;
-      width:4px;height:0;
-      background:var(--red);
-      animation:stripeDown 1.2s var(--eout) .4s forwards;
-    }
+    /* ── HERO ── */
+    #hero{min-height:100vh;display:grid;grid-template-columns:55% 45%;position:relative;overflow:hidden;}
+    .h-left{background:var(--navy);display:flex;flex-direction:column;justify-content:flex-end;padding:160px 80px 100px;position:relative;overflow:hidden;}
+    .h-deco{position:absolute;top:-40px;left:-20px;font-family:'Playfair Display',serif;font-size:28vw;font-weight:900;color:rgba(255,255,255,.022);line-height:1;pointer-events:none;user-select:none;}
+    .h-stripe{position:absolute;top:0;right:0;width:3px;height:0;background:var(--gold);animation:stripeDown 1.2s var(--eout) .4s forwards;}
     @keyframes stripeDown{to{height:100%;}}
-
-    .h-eyebrow{
-      font-size:.65rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--red);
-      opacity:0;transform:translateX(-20px);
-      animation:slideR .7s var(--eout) .9s forwards;
-      margin-bottom:20px;
-    }
-    .h-firm{
-      font-family:'Playfair Display',serif;
-      font-size:clamp(2.6rem,5.5vw,4.8rem);
-      font-weight:900;line-height:1.0;color:var(--white);
-      text-transform:uppercase;letter-spacing:-.01em;
-    }
+    .h-eyebrow{font-size:.63rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);opacity:0;transform:translateX(-20px);animation:slideR .7s var(--eout) .8s forwards;margin-bottom:20px;}
+    .h-firm{font-family:'Playfair Display',serif;font-size:clamp(3rem,5.2vw,5rem);font-weight:900;line-height:1.0;color:var(--white);text-transform:uppercase;letter-spacing:-.02em;}
     .h-firm-line{display:block;overflow:hidden;}
     .h-firm-inner{display:block;transform:translateY(115%);animation:sUp .9s var(--eout) forwards;}
-    .h-firm-line:nth-child(1) .h-firm-inner{animation-delay:.8s;}
-    .h-firm-line:nth-child(2) .h-firm-inner{animation-delay:.95s;}
-    .h-firm em{font-style:italic;color:var(--red);}
-
-    .h-divider{width:52px;height:2px;background:var(--red);margin:30px 0;opacity:0;animation:sUp .6s var(--eout) 1.15s forwards;}
-
-    .h-tagline{
-      font-size:1rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.8;max-width:340px;
-      opacity:0;animation:slideR .7s var(--eout) 1.2s forwards;
-    }
-
-    .h-cta-row{display:flex;gap:16px;align-items:center;margin-top:44px;flex-wrap:wrap;opacity:0;animation:slideR .7s var(--eout) 1.4s forwards;}
-
-    .btn-red{
-      display:inline-block;position:relative;overflow:hidden;
-      font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-      color:var(--white);background:var(--red);padding:16px 36px;
-      transition:transform .3s,box-shadow .3s;
-    }
-    .btn-red::before{content:'';position:absolute;inset:0;background:var(--red-l);transform:translateX(-101%);transition:transform .45s var(--ease);}
-    .btn-red:hover::before{transform:translateX(0);}
-    .btn-red:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(185,20,20,.4);}
-    .btn-red span{position:relative;z-index:1;}
-
-    .btn-line{
-      display:inline-flex;align-items:center;gap:9px;
-      font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
-      color:rgba(255,255,255,.55);
-      transition:color .3s;
-    }
-    .btn-line svg{transition:transform .3s;}
-    .btn-line:hover{color:var(--white);}
-    .btn-line:hover svg{transform:translateX(5px);}
-
-    /* H left bottom stats */
-    .h-stats{
-      display:flex;gap:36px;margin-top:64px;padding-top:36px;
-      border-top:1px solid rgba(255,255,255,.08);
-      opacity:0;animation:slideR .7s var(--eout) 1.6s forwards;
-    }
-    .hs-n{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:var(--white);line-height:1;}
-    .hs-n em{font-style:normal;color:var(--red);}
-    .hs-l{font-size:.65rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:5px;}
-
-    /* Right cream panel */
-    .h-right{
-      background:var(--cream);
-      position:relative;overflow:hidden;
-      display:flex;flex-direction:column;justify-content:center;
-      padding:160px 64px 80px;
-    }
-
-    /* Background quote text */
-    .h-bgquote{
-      position:absolute;bottom:-20px;right:-30px;
-      font-family:'Playfair Display',serif;
-      font-size:14vw;font-weight:900;
-      color:rgba(0,0,0,.04);
-      line-height:1;pointer-events:none;user-select:none;
-      text-align:right;
-    }
-
-    /* Services preview cards */
-    .h-services{display:flex;flex-direction:column;gap:12px;max-width:380px;}
-
-    .h-svc{
-      background:var(--white);
-      border:1px solid rgba(0,0,0,.07);
-      padding:24px 28px;
-      display:flex;align-items:center;justify-content:space-between;gap:20px;
-      cursor:default;
-      transition:background .35s,border-color .35s,transform .35s var(--ease);
-      opacity:0;
-    }
-    .h-svc:nth-child(1){animation:slideL .7s var(--eout) 1.1s forwards;}
-    .h-svc:nth-child(2){animation:slideL .7s var(--eout) 1.25s forwards;}
-    .h-svc:nth-child(3){animation:slideL .7s var(--eout) 1.4s forwards;}
-    .h-svc:nth-child(4){animation:slideL .7s var(--eout) 1.55s forwards;}
-
-    .h-svc:hover{background:var(--black);border-color:var(--red);transform:translateX(-6px);}
-    .h-svc:hover .hs-title{color:var(--white);}
-    .h-svc:hover .hs-num{color:var(--red);}
-    .h-svc:hover .hs-arrow svg{stroke:var(--red);transform:translateX(4px);}
-
-    .hs-num{font-size:.62rem;font-weight:600;letter-spacing:.2em;color:var(--red);transition:color .35s;}
-    .hs-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:500;color:var(--ink);transition:color .35s;}
-    .hs-arrow svg{width:16px;height:16px;stroke:var(--mid);fill:none;stroke-width:1.5;transition:stroke .35s,transform .35s;}
-
-    /* Hero scroll bar */
-    .h-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:fIn .8s ease 2s forwards;}
-    .h-scroll-lbl{font-size:.6rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:rgba(0,0,0,.3);}
-    .h-scroll-bar{width:1px;height:48px;background:linear-gradient(to bottom,var(--red),transparent);animation:sPulse 2s ease-in-out infinite;}
-    @keyframes sPulse{0%,100%{opacity:.4;}50%{opacity:1;}}
-
+    .h-firm-line:nth-child(1) .h-firm-inner{animation-delay:.7s;}
+    .h-firm-line:nth-child(2) .h-firm-inner{animation-delay:.85s;}
+    .h-firm em{font-style:italic;color:var(--gold);}
+    .h-divider{width:44px;height:2px;background:var(--gold);margin:32px 0;opacity:0;animation:sUp .6s var(--eout) 1.05s forwards;}
+    .h-tagline{font-size:1.05rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.9;max-width:360px;opacity:0;animation:slideR .7s var(--eout) 1.1s forwards;}
+    .h-cta-row{display:flex;gap:14px;align-items:center;margin-top:44px;flex-wrap:wrap;opacity:0;animation:slideR .7s var(--eout) 1.3s forwards;}
+    .btn-gold{display:inline-block;position:relative;overflow:hidden;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);background:var(--gold);padding:16px 38px;border-radius:var(--rb);transition:transform .3s,box-shadow .3s;}
+    .btn-gold::before{content:'';position:absolute;inset:0;background:var(--gold-l);border-radius:var(--rb);transform:translateX(-101%);transition:transform .45s var(--ease);}
+    .btn-gold:hover::before{transform:translateX(0);}
+    .btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(201,168,76,.35);}
+    .btn-gold span{position:relative;z-index:1;}
+    .btn-outline{display:inline-flex;align-items:center;gap:9px;font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.2);padding:15px 30px;border-radius:var(--rb);transition:color .3s,border-color .3s,background .3s;}
+    .btn-outline svg{transition:transform .3s;}
+    .btn-outline:hover{color:var(--white);border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.06);}
+    .btn-outline:hover svg{transform:translateX(5px);}
+    .h-stats{display:flex;gap:40px;margin-top:64px;padding-top:36px;border-top:1px solid rgba(255,255,255,.09);opacity:0;animation:slideR .7s var(--eout) 1.5s forwards;}
+    .hs-n{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--white);line-height:1;}
+    .hs-n em{font-style:normal;color:var(--gold);}
+    .hs-l{font-size:.62rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.32);margin-top:6px;}
+    .h-right{background:var(--cream);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:160px 72px 80px;}
+    .h-visual-frame{width:100%;max-width:340px;aspect-ratio:3/4;background:linear-gradient(160deg,#e6e3dc,#ccc9c0);position:relative;overflow:hidden;border-radius:var(--r);box-shadow:0 40px 80px rgba(27,58,107,.13);}
+    .h-visual-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;position:relative;z-index:1;}
+    .h-emblem{width:108px;height:88px;margin-bottom:20px;}
+    .h-emblem-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:rgba(27,58,107,.42);letter-spacing:.06em;text-align:center;}
+    .h-emblem-name em{font-style:normal;color:rgba(201,168,76,.75);}
+    .h-emblem-sep{width:38px;height:1.5px;background:rgba(201,168,76,.4);margin:14px auto;}
+    .h-visual-sub{font-size:.58rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:rgba(27,58,107,.28);}
+    .h-deco-corner{position:absolute;top:22px;right:22px;width:52px;height:52px;border-top:1.5px solid var(--gold);border-right:1.5px solid var(--gold);opacity:.45;border-radius:0 4px 0 0;}
+    .h-deco-corner-bl{position:absolute;bottom:22px;left:22px;width:52px;height:52px;border-bottom:1.5px solid var(--gold);border-left:1.5px solid var(--gold);opacity:.45;border-radius:0 0 0 4px;}
+    .h-badge{position:absolute;bottom:-16px;right:28px;background:var(--navy);color:var(--gold);padding:12px 20px;font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border-radius:8px;}
+    .h-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:fIn .8s ease 2.2s forwards;}
+    .h-scroll-lbl{font-size:.58rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--soft);}
+    .h-scroll-bar{width:1px;height:44px;background:linear-gradient(to bottom,var(--navy),transparent);animation:sPulse 2s ease-in-out infinite;}
+    @keyframes sPulse{0%,100%{opacity:.35;}50%{opacity:1;}}
     @keyframes sUp{from{transform:translateY(115%);}to{transform:translateY(0);}}
     @keyframes slideR{from{opacity:0;transform:translateX(-24px);}to{opacity:1;transform:translateX(0);}}
-    @keyframes slideL{from{opacity:0;transform:translateX(24px);}to{opacity:1;transform:translateX(0);}}
+    @keyframes fIn{from{opacity:0;}to{opacity:1;}}
 
-    /* ── SHARED ──────────────────────────────────── */
-    .wrap{max-width:1200px;margin:0 auto;padding:0 64px;}
+    /* ── SHARED ── */
+    .wrap{max-width:1240px;margin:0 auto;padding:0 72px;}
+    .tag{display:inline-block;font-size:.63rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border-left:2px solid var(--gold);padding-left:12px;}
+    .h2{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,4.2vw,3.4rem);font-weight:700;line-height:1.1;color:var(--navy);margin-top:14px;}
+    .h2 em{font-style:italic;color:var(--gold);}
+    /* Line wrap for animated h2 */
+    .h2 .lw{display:block;overflow:hidden;}
+    .h2 .li{display:block;}
+    .section-lead{font-size:1rem;font-weight:300;color:var(--mid);line-height:1.95;}
+    .section-sep{height:1px;background:linear-gradient(to right,transparent,rgba(27,58,107,.08),transparent);margin:0;}
 
-    .tag{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);border-left:2px solid var(--red);padding-left:12px;}
+    /* ── MARQUEE ── */
+    #strip{background:var(--gold);padding:18px 0;overflow:hidden;}
+    .strip-track{display:flex;gap:60px;white-space:nowrap;animation:stripScroll 28s linear infinite;}
+    .strip-item{font-family:'Playfair Display',serif;font-size:.93rem;font-style:italic;color:rgba(27,58,107,.75);flex-shrink:0;}
+    .strip-dot{color:rgba(27,58,107,.28);}
+    @keyframes stripScroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
 
-    .h2{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4.5vw,3.5rem);font-weight:700;line-height:1.1;color:var(--ink);margin-top:12px;}
-    .h2 em{font-style:italic;color:var(--red-dim);}
-    .h2.wh{color:var(--white);}
-    .h2.wh em{color:rgba(185,20,20,.8);}
+    /* ── DOMAINES ── */
+    #domaines{padding:160px 0 120px;background:var(--cream);}
+    .dom-head{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:80px;}
+    .dom-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-bottom:96px;}
+    .dom-card{background:var(--white);padding:52px 48px;position:relative;overflow:hidden;cursor:none;border-radius:var(--r);transition:transform .4s var(--ease),box-shadow .4s var(--ease),background .4s var(--ease);border:1px solid rgba(27,58,107,.05);box-shadow:0 2px 12px rgba(27,58,107,.04);}
+    .dom-card:hover{background:var(--navy);transform:translateY(-6px) scale(1.01);box-shadow:0 28px 56px rgba(27,58,107,.18);}
+    .dom-card:hover .dc-n{color:rgba(201,168,76,.06);}
+    .dom-card:hover .dc-title{color:var(--white);}
+    .dom-card:hover .dc-desc{color:rgba(255,255,255,.48);}
+    .dom-card:hover .dc-icon{border-color:rgba(201,168,76,.35);background:rgba(201,168,76,.1);}
+    .dom-card:hover .dc-icon svg{stroke:var(--gold);}
+    .dom-card:hover .di{color:rgba(255,255,255,.4);}
+    .dom-card:hover .di::before{background:var(--gold);}
+    .dom-card:hover .dc-bar{width:100%;}
+    .dc-bar{position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--gold);transition:width .55s var(--ease);}
+    .dc-n{position:absolute;top:14px;right:20px;font-family:'Playfair Display',serif;font-size:5rem;font-weight:900;color:rgba(27,58,107,.035);line-height:1;transition:color .4s;pointer-events:none;}
+    .dc-icon{width:50px;height:50px;border:1.5px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:28px;transition:border-color .4s,background .4s;}
+    .dc-icon svg{width:21px;height:21px;stroke:var(--mid);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s;}
+    .dc-cat{font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+    .dc-title{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;color:var(--navy);line-height:1.2;margin-bottom:14px;transition:color .4s;}
+    .dc-desc{font-size:.88rem;font-weight:300;color:var(--mid);line-height:1.9;transition:color .4s;}
+    .dc-items{margin-top:24px;padding-top:20px;border-top:1px solid rgba(27,58,107,.06);display:flex;flex-direction:column;gap:9px;}
+    .di{display:flex;align-items:center;gap:12px;font-size:.8rem;font-weight:400;color:var(--soft);transition:color .35s;line-height:1.5;}
+    .di::before{content:'';flex-shrink:0;width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.65;transition:background .35s;}
 
-    .body-txt p{font-size:.97rem;font-weight:300;color:var(--mid);line-height:1.95;margin-bottom:16px;}
+    /* FAQ */
+    .faq-wrap{max-width:820px;margin:0 auto;}
+    .faq-heading{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:var(--navy);margin-bottom:36px;text-align:center;}
+    .faq-list{display:flex;flex-direction:column;gap:8px;}
+    .faq-item{background:var(--white);border:1px solid rgba(27,58,107,.06);overflow:hidden;border-radius:12px;box-shadow:0 2px 8px rgba(27,58,107,.03);transition:box-shadow .3s;}
+    .faq-item.open{box-shadow:0 8px 24px rgba(27,58,107,.08);}
+    .faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 28px;cursor:none;font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;color:var(--navy);text-align:left;background:none;border:none;transition:color .3s;line-height:1.4;}
+    .faq-q:hover{color:var(--gold);}
+    .faq-icon{width:28px;height:28px;flex-shrink:0;border:1.5px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:border-color .3s,background .35s,transform .4s;}
+    .faq-q:hover .faq-icon{border-color:var(--gold);}
+    .faq-icon svg{width:11px;height:11px;stroke:var(--navy);fill:none;stroke-width:2.5;stroke-linecap:round;transition:stroke .3s;}
+    .faq-item.open .faq-q{color:var(--gold);}
+    .faq-item.open .faq-icon{background:var(--gold);border-color:var(--gold);transform:rotate(45deg);}
+    .faq-item.open .faq-icon svg{stroke:var(--navy);}
+    .faq-a{max-height:0;overflow:hidden;}
+    .faq-a-inner{padding:0 28px 24px;font-size:.9rem;font-weight:300;color:var(--mid);line-height:1.9;}
 
-    .red-line{width:52px;height:2px;background:var(--red);margin:20px 0 28px;}
-
-    /* Reveal */
-    .rv{opacity:0;transform:translateY(36px);transition:opacity .8s var(--ease),transform .8s var(--eout);}
-    .rv.in{opacity:1;transform:translateY(0);}
-    .rv.d1{transition-delay:.1s;}.rv.d2{transition-delay:.2s;}.rv.d3{transition-delay:.3s;}.rv.d4{transition-delay:.4s;}.rv.d5{transition-delay:.52s;}
-    .rvl{opacity:0;transform:translateX(-32px);transition:opacity .8s var(--ease),transform .8s var(--eout);}
-    .rvl.in{opacity:1;transform:translateX(0);}
-    .rvr{opacity:0;transform:translateX(32px);transition:opacity .8s var(--ease),transform .8s var(--eout);}
-    .rvr.in{opacity:1;transform:translateX(0);}
-
-    /* ── INTRO STRIP ──────────────────────────────── */
-    #strip{background:var(--red);padding:22px 0;overflow:hidden;}
-    .strip-track{display:flex;gap:60px;white-space:nowrap;animation:scroll 22s linear infinite;}
-    .strip-item{font-family:'Playfair Display',serif;font-size:1rem;font-style:italic;color:rgba(255,255,255,.75);flex-shrink:0;}
-    .strip-dot{color:rgba(255,255,255,.35);}
-    @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
-
-    /* ── SERVICES ────────────────────────────────── */
-    #services{padding:136px 0;background:var(--cream);}
-
-    .svc-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:80px;}
-
-    .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;}
-
-    .svc-card{
-      background:var(--white);
-      padding:56px 48px;
-      position:relative;overflow:hidden;
-      cursor:default;
-      transition:background .45s var(--ease),transform .45s var(--ease);
-      border:1px solid rgba(0,0,0,.05);
-    }
-    .svc-card::after{content:'';position:absolute;bottom:0;left:0;width:0;height:3px;background:var(--red);transition:width .55s var(--ease);}
-    .svc-card:hover::after{width:100%;}
-    .svc-card:hover{background:var(--black);transform:translateY(-4px);}
-    .svc-card:hover .sc-n{color:rgba(185,20,20,.12);}
-    .svc-card:hover .sc-title{color:var(--white);}
-    .svc-card:hover .sc-desc{color:rgba(255,255,255,.45);}
-    .svc-card:hover .sc-icon{border-color:var(--red);background:rgba(185,20,20,.1);}
-    .svc-card:hover .sc-icon svg{stroke:var(--red);}
-    .svc-card:hover .sc-items .si{color:rgba(255,255,255,.45);}
-    .svc-card:hover .sc-items .si::before{background:var(--red);}
-
-    .sc-n{position:absolute;top:16px;right:20px;font-family:'Playfair Display',serif;font-size:6rem;font-weight:900;color:rgba(0,0,0,.04);line-height:1;transition:color .4s;}
-    .sc-icon{width:52px;height:52px;border:1.5px solid rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;margin-bottom:30px;transition:border-color .4s,background .4s;}
-    .sc-icon svg{width:22px;height:22px;stroke:var(--mid);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s;}
-    .sc-label{font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:12px;}
-    .sc-title{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:700;color:var(--ink);line-height:1.2;margin-bottom:16px;transition:color .4s;}
-    .sc-desc{font-size:.88rem;font-weight:300;color:var(--mid);line-height:1.85;transition:color .4s;}
-    .sc-items{margin-top:28px;padding-top:22px;border-top:1px solid rgba(0,0,0,.06);display:flex;flex-direction:column;gap:9px;}
-    .si{display:flex;align-items:center;gap:12px;font-size:.8rem;font-weight:400;color:var(--soft);transition:color .35s;}
-    .si::before{content:'';flex-shrink:0;width:4px;height:4px;border-radius:50%;background:var(--red);opacity:.6;transition:background .35s;}
-
-    /* ── ABOUT ───────────────────────────────────── */
-    #about{padding:136px 0;background:var(--dark);position:relative;overflow:hidden;}
-
-    .about-bg{position:absolute;top:50%;left:-60px;transform:translateY(-50%);font-family:'Playfair Display',serif;font-size:22vw;font-weight:900;color:rgba(255,255,255,.02);line-height:1;pointer-events:none;user-select:none;}
-
-    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;position:relative;z-index:1;}
-
-    .ab-img{position:relative;}
-    .ab-frame{
-      aspect-ratio:4/5;background:var(--dark2);overflow:hidden;
-      position:relative;
-    }
-    /* Placeholder image area with red geometric accent */
-    .ab-frame-inner{
-      width:100%;height:100%;
-      background:linear-gradient(135deg, #141418 60%, #1a0a0a);
-      display:flex;align-items:center;justify-content:center;
-      position:relative;
-    }
-    .ab-frame-inner img{
-      width:100%;height:100%;object-fit:cover;object-position:center;
-      filter:grayscale(20%) contrast(1.05);
-      transition:filter .6s,transform .7s var(--ease);
-    }
-    .ab-frame-inner:hover img{filter:grayscale(0%);transform:scale(1.04);}
-    .ab-placeholder{font-family:'Playfair Display',serif;font-size:4rem;font-weight:900;font-style:italic;color:rgba(255,255,255,.06);text-align:center;}
-
-    .ab-deco-line{position:absolute;top:30px;left:30px;right:-30px;bottom:-30px;border:2px solid var(--red);opacity:.2;pointer-events:none;transition:opacity .4s;}
-    .ab-img:hover .ab-deco-line{opacity:.5;}
-
-    .ab-tag{position:absolute;bottom:-18px;left:-18px;background:var(--red);color:var(--white);padding:18px 28px;font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;}
-
-    /* About text */
-    .ab-content .tag{margin-bottom:8px;}
-    .ab-content .h2{margin-bottom:0;}
-    .ab-quote{
-      font-family:'Playfair Display',serif;
-      font-size:1.5rem;font-style:italic;font-weight:400;
-      color:rgba(255,255,255,.55);line-height:1.6;
-      padding-left:24px;
-      border-left:3px solid var(--red);
-      margin:30px 0;
-    }
-    .ab-body p{font-size:.97rem;font-weight:300;color:rgba(255,255,255,.45);line-height:1.95;margin-bottom:16px;}
-
-    .ab-vals{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px;}
-    .ab-val{
-      background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
-      padding:22px 24px;
-      transition:background .35s,border-color .35s;
-    }
-    .ab-val:hover{background:rgba(185,20,20,.07);border-color:rgba(185,20,20,.3);}
-    .av-icon{width:30px;height:30px;margin-bottom:14px;}
-    .av-icon svg{width:22px;height:22px;stroke:var(--red);fill:none;stroke-width:1.5;stroke-linecap:round;}
-    .av-title{font-size:.82rem;font-weight:600;letter-spacing:.06em;color:var(--white);margin-bottom:6px;}
-    .av-text{font-size:.78rem;font-weight:300;color:rgba(255,255,255,.38);line-height:1.65;}
-
-    /* ── NUMBERS ─────────────────────────────────── */
-    #numbers{padding:96px 0;background:var(--black);}
-    .num-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
-    .num-card{
-      padding:52px 48px;
-      border-right:1px solid rgba(255,255,255,.06);
-      text-align:center;
-      position:relative;
-      transition:background .35s;
-    }
-    .num-card:last-child{border-right:none;}
-    .num-card:hover{background:rgba(185,20,20,.05);}
-    .nc-n{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:900;color:var(--white);line-height:1;}
-    .nc-n em{font-style:normal;color:var(--red);}
-    .nc-l{font-size:.7rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:10px;}
-    .nc-bar{width:0;height:2px;background:var(--red);margin:20px auto 0;transition:width .8s var(--eout);}
-    .num-card.in .nc-bar{width:40px;}
-
-    /* ── TEAM ────────────────────────────────────── */
-    #team{padding:136px 0;background:var(--cream);}
+    /* ── TEAM ── */
+    #team{padding:160px 0;background:var(--white);}
     .team-head{text-align:center;margin-bottom:80px;}
-    .team-head .tag{justify-content:center;}
-
-    .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
-
-    .tm-card{
-      background:var(--white);
-      border:1px solid rgba(0,0,0,.06);
-      overflow:hidden;
-      transition:transform .45s var(--ease),box-shadow .45s;
-    }
-    .tm-card:hover{transform:translateY(-8px);box-shadow:0 24px 56px rgba(0,0,0,.12);}
-
-    .tm-photo{
-      aspect-ratio:1/1;
-      background:var(--dark);
-      overflow:hidden;position:relative;
-    }
-    .tm-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(30%);transition:filter .5s,transform .6s var(--ease);}
-    .tm-card:hover .tm-photo img{filter:grayscale(0%);transform:scale(1.06);}
-
-    .tm-ph-placeholder{
-      width:100%;height:100%;
-      display:flex;align-items:center;justify-content:center;
-      background:linear-gradient(135deg,#141418,#1e0808);
-    }
-    .tm-ph-placeholder span{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;font-style:italic;color:rgba(255,255,255,.06);}
-
-    .tm-overlay{
-      position:absolute;bottom:0;left:0;right:0;
-      padding:16px 20px;
-      background:var(--red);
-      transform:translateY(100%);
-      transition:transform .4s var(--ease);
-    }
+    .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+    .tm-card{background:var(--cream);border:1px solid rgba(27,58,107,.06);overflow:hidden;border-radius:var(--r);transition:transform .4s var(--ease),box-shadow .4s;box-shadow:0 2px 12px rgba(27,58,107,.04);}
+    .tm-card:hover{transform:translateY(-8px) scale(1.01);box-shadow:0 28px 56px rgba(27,58,107,.11);}
+    .tm-photo{aspect-ratio:3/4;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;background:#dde3ec;}
+    .tm-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:1;transition:transform .6s var(--ease),filter .4s;}
+    .tm-card:hover .tm-photo img{transform:scale(1.06);filter:brightness(1.02);}
+    .tm-ph-em{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;font-style:italic;letter-spacing:.04em;color:rgba(27,58,107,.18);position:relative;z-index:0;}
+    .tm-card:nth-child(1) .tm-photo{background:linear-gradient(150deg,#d5dde8,#b8c4d6);}
+    .tm-card:nth-child(2) .tm-photo{background:linear-gradient(150deg,#dde8d5,#c4d6b8);}
+    .tm-card:nth-child(3) .tm-photo{background:linear-gradient(150deg,#e8d5d5,#d6b8b8);}
+    .tm-card:nth-child(4) .tm-photo{background:linear-gradient(150deg,#e8e4d5,#d6d0b8);}
+    .tm-overlay{z-index:3;}
+    .tm-overlay{position:absolute;bottom:0;left:0;right:0;padding:14px 18px;background:var(--navy);transform:translateY(100%);transition:transform .4s var(--ease);}
     .tm-card:hover .tm-overlay{transform:translateY(0);}
-    .tm-overlay a{font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--white);display:flex;align-items:center;gap:8px;}
-    .tm-overlay a svg{width:14px;height:14px;stroke:var(--white);fill:none;stroke-width:2;}
+    .tm-overlay a{font-size:.67rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:8px;}
+    .tm-overlay a svg{width:12px;height:12px;stroke:var(--gold);fill:none;stroke-width:2;transition:transform .3s;}
+    .tm-overlay a:hover svg{transform:translateX(4px);}
+    .tm-info{padding:24px 22px 26px;}
+    .tm-name{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:3px;line-height:1.3;}
+    .tm-role{font-size:.67rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+    .tm-spec{font-size:.79rem;font-weight:500;color:var(--mid);margin-bottom:10px;line-height:1.5;}
+    .tm-bio{font-size:.79rem;font-weight:300;color:var(--soft);line-height:1.75;}
 
-    .tm-info{padding:28px 30px 32px;}
-    .tm-name{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--ink);margin-bottom:4px;}
-    .tm-role{font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:14px;}
-    .tm-spec{font-size:.85rem;font-weight:300;color:var(--mid);line-height:1.7;}
+    /* ── AVIS ── */
+    #avis{padding:160px 0;background:var(--cream);}
+    .avis-head{text-align:center;margin-bottom:80px;}
+    .avis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+    .avis-card{background:var(--white);border:1px solid rgba(27,58,107,.06);padding:40px 36px;position:relative;border-radius:var(--r);box-shadow:0 2px 12px rgba(27,58,107,.04);transition:transform .4s var(--ease),box-shadow .4s;}
+    .avis-card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 24px 56px rgba(27,58,107,.1);}
+    .avis-stars{display:flex;gap:4px;margin-bottom:20px;}
+    .avis-stars svg{width:14px;height:14px;fill:var(--gold);stroke:none;}
+    .avis-text{font-family:'Playfair Display',serif;font-size:.96rem;font-style:italic;color:var(--navy);line-height:1.8;margin-bottom:24px;}
+    .avis-sep{width:28px;height:1px;background:var(--gold);opacity:.4;margin-bottom:20px;}
+    .avis-author{display:flex;align-items:center;gap:14px;}
+    .avis-avatar{width:42px;height:42px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .avis-avatar span{font-family:'Playfair Display',serif;font-size:.82rem;font-weight:700;color:var(--gold);}
+    .avis-name{font-size:.87rem;font-weight:600;color:var(--navy);}
+    .avis-job{font-size:.76rem;font-weight:300;color:var(--soft);}
+    .avis-qmark{position:absolute;top:16px;right:24px;font-family:'Playfair Display',serif;font-size:6rem;font-weight:900;color:rgba(27,58,107,.03);line-height:1;pointer-events:none;}
 
-    /* ── PROCESS ─────────────────────────────────── */
-    #process{padding:136px 0;background:var(--white);}
-    .proc-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:80px;}
-
-    .proc-list{display:grid;grid-template-columns:1fr;gap:0;}
-    .proc-item{
-      display:grid;grid-template-columns:80px 1fr;gap:36px;align-items:start;
-      padding:40px 0;
-      border-bottom:1px solid rgba(0,0,0,.07);
-      transition:background .35s;
-      cursor:default;
-    }
-    .proc-item:first-child{border-top:1px solid rgba(0,0,0,.07);}
-    .proc-item:hover{padding-left:16px;}
-    .pi-n{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:rgba(0,0,0,.06);line-height:1;padding-top:4px;transition:color .35s;}
-    .proc-item:hover .pi-n{color:rgba(185,20,20,.15);}
-    .pi-title{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--ink);margin-bottom:10px;}
-    .pi-desc{font-size:.9rem;font-weight:300;color:var(--mid);line-height:1.85;}
-
-    /* ── CONTACT ─────────────────────────────────── */
-    #contact{padding:136px 0;background:var(--black);position:relative;overflow:hidden;}
-    #contact::before{
-      content:'';position:absolute;inset:0;pointer-events:none;
-      background:radial-gradient(ellipse 80% 60% at 90% 10%, rgba(185,20,20,.07), transparent 55%);
-    }
-
+    /* ── CONTACT ── */
+    #contact{padding:160px 0;background:var(--white);}
     .ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start;}
-
-    .ct-left .tag{margin-bottom:10px;}
-    .ct-left .h2{margin-bottom:0;}
-
-    .ct-items{display:flex;flex-direction:column;gap:28px;margin-top:46px;}
-    .ct-item{display:flex;gap:20px;align-items:flex-start;transition:padding-left .35s var(--ease);}
+    .ct-left .tag{margin-bottom:12px;}
+    .ct-desc{font-size:1rem;font-weight:300;color:var(--mid);line-height:1.95;max-width:360px;margin:22px 0 44px;}
+    .ct-items{display:flex;flex-direction:column;gap:26px;}
+    .ct-item{display:flex;gap:18px;align-items:flex-start;transition:padding-left .3s var(--ease);}
     .ct-item:hover{padding-left:6px;}
-    .ct-ico{width:46px;height:46px;flex-shrink:0;border:1px solid rgba(185,20,20,.25);display:flex;align-items:center;justify-content:center;transition:border-color .35s,background .35s;}
-    .ct-item:hover .ct-ico{border-color:var(--red);background:rgba(185,20,20,.1);}
-    .ct-ico svg{width:18px;height:18px;}
-    .ct-lbl{font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:4px;}
-    .ct-val{font-size:.97rem;font-weight:300;color:rgba(255,255,255,.65);}
+    .ct-ico{width:46px;height:46px;flex-shrink:0;border:1.5px solid rgba(201,168,76,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:border-color .35s,background .35s;}
+    .ct-item:hover .ct-ico{border-color:var(--gold);background:rgba(201,168,76,.08);}
+    .ct-ico svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;}
+    .ct-lbl{font-size:.62rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+    .ct-val{font-size:.95rem;font-weight:300;color:var(--navy);line-height:1.6;}
     .ct-val a{transition:color .3s;}
-    .ct-val a:hover{color:var(--red);}
+    .ct-val a:hover{color:var(--gold);}
 
-    .ct-socials{display:flex;gap:12px;margin-top:40px;}
-    .ct-soc{width:44px;height:44px;border:1px solid rgba(185,20,20,.2);display:flex;align-items:center;justify-content:center;transition:border-color .35s,background .35s,transform .35s;}
-    .ct-soc:hover{border-color:var(--red);background:rgba(185,20,20,.1);transform:translateY(-4px);}
-    .ct-soc svg{width:17px;height:17px;}
-
-    /* Form */
+    /* Floating labels form */
     .ct-form{display:flex;flex-direction:column;gap:16px;}
-    .fg input,.fg textarea{
-      width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(185,20,20,.14);
-      padding:18px 20px;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:300;
-      color:var(--white);outline:none;-webkit-appearance:none;
-      transition:border-color .35s,background .35s;
-    }
-    .fg input:focus,.fg textarea:focus{border-color:rgba(185,20,20,.55);background:rgba(185,20,20,.04);}
-    .fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.22);font-weight:300;}
-    .fg textarea{resize:none;height:128px;}
-
     .ct-row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-
-    .f-btn{
-      align-self:flex-start;
-      font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-      color:var(--white);background:var(--red);padding:17px 40px;
-      transition:background .35s,transform .35s,box-shadow .35s;
+    .fg{position:relative;}
+    .fg input,.fg textarea,.fg select{
+      width:100%;background:var(--cream);border:1.5px solid rgba(27,58,107,.12);
+      border-radius:10px;padding:22px 18px 8px;
+      font-family:'Inter',sans-serif;font-size:.9rem;font-weight:300;color:var(--navy);
+      outline:none;-webkit-appearance:none;appearance:none;
+      transition:border-color .3s,background .3s,box-shadow .3s;
     }
-    .f-btn:hover{background:var(--red-l);transform:translateY(-2px);box-shadow:0 10px 28px rgba(185,20,20,.35);}
+    .fg input:focus,.fg textarea:focus,.fg select:focus{
+      border-color:var(--gold);background:var(--white);
+      box-shadow:0 0 0 3px rgba(201,168,76,.1);
+    }
+    .fg label{
+      position:absolute;left:18px;top:16px;
+      font-size:.88rem;font-weight:400;color:var(--soft);
+      transition:top .22s var(--ease),font-size .22s var(--ease),color .22s,letter-spacing .22s;
+      pointer-events:none;
+    }
+    .fg input:focus~label,
+    .fg input:not(:placeholder-shown)~label,
+    .fg textarea:focus~label,
+    .fg textarea:not(:placeholder-shown)~label{
+      top:7px;font-size:.6rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);
+    }
+    .fg select~label{top:7px;font-size:.6rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);}
+    .fg textarea{resize:none;height:130px;}
+    .fg select{cursor:none;padding-top:20px;padding-bottom:10px;}
+    .f-btn{
+      align-self:flex-start;margin-top:4px;
+      font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+      color:var(--navy);background:var(--gold);padding:16px 44px;border-radius:var(--rb);
+      transition:background .3s,transform .3s,box-shadow .3s;
+      position:relative;overflow:hidden;
+    }
+    .f-btn::before{content:'';position:absolute;inset:0;background:var(--gold-l);border-radius:var(--rb);transform:translateX(-101%);transition:transform .4s var(--ease);}
+    .f-btn:hover::before{transform:translateX(0);}
+    .f-btn span{position:relative;z-index:1;}
+    .f-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(201,168,76,.3);}
     .f-btn.ok{background:#2E7D5A;color:var(--white);}
+    .f-btn.ok::before{display:none;}
 
-    /* ── FOOTER ──────────────────────────────────── */
-    footer{background:#060608;border-top:1px solid rgba(185,20,20,.12);padding:40px 0;}
+    /* ── FOOTER ── */
+    footer{background:var(--navy);padding:48px 0;}
     .ft-inner{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;}
     .ft-logo{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--white);letter-spacing:.04em;}
-    .ft-logo em{font-style:normal;color:var(--red);}
-    .ft-copy{font-size:.72rem;font-weight:300;color:rgba(255,255,255,.25);}
-    .ft-links{display:flex;gap:28px;}
-    .ft-links a{font-size:.72rem;color:rgba(255,255,255,.3);transition:color .3s;}
-    .ft-links a:hover{color:var(--red);}
+    .ft-logo em{font-style:normal;color:var(--gold);}
+    .ft-copy{font-size:.72rem;font-weight:300;color:rgba(255,255,255,.28);}
+    .ft-links{display:flex;gap:32px;}
+    .ft-links a{font-size:.72rem;color:rgba(255,255,255,.32);transition:color .3s;}
+    .ft-links a:hover{color:var(--gold);}
 
-    /* ── RESPONSIVE ──────────────────────────────── */
+    /* ── RESPONSIVE ── */
     @media(max-width:1100px){
       #hero{grid-template-columns:1fr;}
       .h-right{display:none;}
-      .svc-head{grid-template-columns:1fr;}
-      .about-grid,.ct-grid,.proc-head{grid-template-columns:1fr;gap:56px;}
-      .num-grid{grid-template-columns:repeat(2,1fr);}
-      .team-grid{grid-template-columns:1fr 1fr;}
-      .svc-grid{grid-template-columns:1fr;}
+      .dom-head{grid-template-columns:1fr;gap:32px;}
+      .ct-grid{grid-template-columns:1fr;gap:64px;}
+      .team-grid{grid-template-columns:repeat(2,1fr);}
+      .avis-grid{grid-template-columns:repeat(2,1fr);}
+      #nav{padding:20px 40px;}
+      #nav.s{padding:14px 40px;}
+      .wrap{padding:0 40px;}
     }
     @media(max-width:768px){
-      #nav{padding:18px 24px;}
-      #nav.s{padding:14px 24px;}
+      #nav{padding:16px 24px;}
+      #nav.s{padding:12px 24px;}
       .n-links,.n-cta{display:none;}
       .n-burger{display:flex;}
       .wrap{padding:0 24px;}
-      #services,#about,#numbers,#team,#process,#contact{padding:80px 0;}
-      .team-grid{grid-template-columns:1fr;}
-      .num-grid{grid-template-columns:1fr 1fr;}
-      .ab-vals{grid-template-columns:1fr;}
+      #domaines,#team,#avis,#contact{padding:96px 0;}
+      .dom-grid{grid-template-columns:1fr;}
+      .team-grid{grid-template-columns:1fr 1fr;}
+      .avis-grid{grid-template-columns:1fr;}
       .ct-row2{grid-template-columns:1fr;}
-      .h-deco{font-size:52vw;}
-      .h-left{padding:120px 24px 64px;}
+      .h-left{padding:130px 28px 72px;}
       .ft-inner{flex-direction:column;text-align:center;}
+      #btt{bottom:20px;right:20px;}
       body{cursor:auto;}
-      #c1,#c2{display:none;}
     }
   </style>
 </head>
 <body>
 
-  <!-- LOADER -->
-  <div id="load">
-    <div class="ld-logo">L&amp;A</div>
-    <div class="ld-bar"></div>
-    <div class="ld-sub">Cabinet d'Avocats</div>
-  </div>
+<!-- PROGRESS BAR -->
+<div id="pbar"></div>
 
-  <!-- CURSOR -->
-  <div id="c1"></div>
-  <div id="c2"></div>
+<!-- CURSOR -->
+<div id="cur"></div>
 
-  <!-- DRAWER -->
-  <div id="drawer">
-    <a href="#services"  onclick="cd()">Domaines</a>
-    <a href="#about"     onclick="cd()">Le cabinet</a>
-    <a href="#team"      onclick="cd()">L'équipe</a>
-    <a href="#process"   onclick="cd()">Notre approche</a>
-    <a href="#contact"   onclick="cd()">Contact</a>
-  </div>
+<!-- BACK TO TOP -->
+<a id="btt" href="#" aria-label="Retour en haut">
+  <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</a>
 
-  <!-- NAV -->
-  <nav id="nav">
-    <a href="#" class="n-logo">Lefèvre <em>&amp;</em> Associés</a>
-    <ul class="n-links">
-      <li><a href="#services">Domaines</a></li>
-      <li><a href="#about">Le cabinet</a></li>
-      <li><a href="#team">L'équipe</a></li>
-      <li><a href="#process">Notre approche</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <a href="tel:+33140000000" class="n-cta">+33 1 40 00 00 00</a>
-    <button class="n-burger" id="burger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
+<!-- DRAWER -->
+<div id="drawer">
+  <a href="#domaines"    onclick="cd()">Domaines</a>
+  <a href="equipe.html"  onclick="cd()">L'équipe</a>
+  <a href="#avis"        onclick="cd()">Avis clients</a>
+  <a href="contact.html" onclick="cd()">Contact</a>
+</div>
 
-  <!-- ── HERO ────────────────────────────────────── -->
-  <section id="hero">
-    <div class="h-left">
-      <div class="h-deco">L</div>
-      <div class="h-stripe"></div>
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="n-logo">
+    <svg class="n-logo-svg" viewBox="0 0 42 34" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+      <line x1="21" y1="3" x2="21" y2="31"/>
+      <line x1="8" y1="9" x2="34" y2="9"/>
+      <circle cx="21" cy="3" r="2.2" fill="currentColor" opacity=".35" stroke="none"/>
+      <line x1="8" y1="9" x2="3" y2="20"/>
+      <line x1="34" y1="9" x2="39" y2="20"/>
+      <line x1="1" y1="20" x2="15" y2="20"/>
+      <path d="M1 20 Q1 27 8 27 Q15 27 15 20"/>
+      <line x1="27" y1="20" x2="41" y2="20"/>
+      <path d="M27 20 Q27 27 34 27 Q41 27 41 20"/>
+      <line x1="15" y1="31" x2="27" y2="31"/>
+    </svg>
+    Moreau <em>&amp;</em> Associés
+  </a>
+  <ul class="n-links">
+    <li><a href="#domaines">Domaines</a></li>
+    <li><a href="equipe.html">L'équipe</a></li>
+    <li><a href="#avis">Avis clients</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="n-cta">Prendre rendez-vous</a>
+  <button class="n-burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
 
-      <p class="h-eyebrow">Cabinet d'Avocats · Paris</p>
-      <h1 class="h-firm">
-        <span class="h-firm-line"><span class="h-firm-inner">Lefèvre</span></span>
-        <span class="h-firm-line"><span class="h-firm-inner"><em>&amp;</em> Associés</span></span>
-      </h1>
-      <div class="h-divider"></div>
-      <p class="h-tagline">
-        Défense de vos intérêts avec rigueur, engagement et une excellence juridique reconnue depuis 1998.
-      </p>
-      <div class="h-cta-row">
-        <a href="#contact" class="btn-red"><span>Prendre rendez-vous</span></a>
-        <a href="#services" class="btn-line">
-          Nos domaines
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-      <div class="h-stats">
-        <div>
-          <div class="hs-n">26<em>+</em></div>
-          <div class="hs-l">Années d'expérience</div>
-        </div>
-        <div>
-          <div class="hs-n">4</div>
-          <div class="hs-l">Domaines d'expertise</div>
-        </div>
-        <div>
-          <div class="hs-n">98<em>%</em></div>
-          <div class="hs-l">Clients satisfaits</div>
-        </div>
-      </div>
+<!-- HERO -->
+<section id="hero">
+  <div class="h-left">
+    <div class="h-deco">M</div>
+    <div class="h-stripe"></div>
+    <p class="h-eyebrow">Cabinet d'Avocats · Paris</p>
+    <h1 class="h-firm">
+      <span class="h-firm-line"><span class="h-firm-inner">Moreau</span></span>
+      <span class="h-firm-line"><span class="h-firm-inner"><em>&amp;</em> Associés</span></span>
+    </h1>
+    <div class="h-divider"></div>
+    <p class="h-tagline">Défense de vos intérêts avec rigueur, engagement et une excellence juridique reconnue depuis 2001.</p>
+    <div class="h-cta-row">
+      <a href="#contact" class="btn-gold"><span>Prendre rendez-vous</span></a>
+      <a href="#domaines" class="btn-outline">
+        Nos domaines
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
     </div>
-
-    <div class="h-right">
-      <div class="h-bgquote">Justice</div>
-      <div class="h-services">
-        <div class="h-svc">
-          <div>
-            <div class="hs-num">01 — Domaine</div>
-            <div class="hs-title">Droit des Affaires</div>
-          </div>
-          <div class="hs-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
-        </div>
-        <div class="h-svc">
-          <div>
-            <div class="hs-num">02 — Domaine</div>
-            <div class="hs-title">Droit Pénal</div>
-          </div>
-          <div class="hs-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
-        </div>
-        <div class="h-svc">
-          <div>
-            <div class="hs-num">03 — Domaine</div>
-            <div class="hs-title">Droit Immobilier</div>
-          </div>
-          <div class="hs-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
-        </div>
-        <div class="h-svc">
-          <div>
-            <div class="hs-num">04 — Domaine</div>
-            <div class="hs-title">Droit de la Famille</div>
-          </div>
-          <div class="hs-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
-        </div>
-      </div>
-      <div class="h-scroll">
-        <span class="h-scroll-lbl">Défiler</span>
-        <div class="h-scroll-bar"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── MARQUEE STRIP ─────────────────────────── -->
-  <div id="strip">
-    <div class="strip-track">
-      <span class="strip-item">Droit des Affaires</span><span class="strip-dot">·</span>
-      <span class="strip-item">Droit Pénal</span><span class="strip-dot">·</span>
-      <span class="strip-item">Droit Immobilier</span><span class="strip-dot">·</span>
-      <span class="strip-item">Droit de la Famille</span><span class="strip-dot">·</span>
-      <span class="strip-item">Excellence Juridique</span><span class="strip-dot">·</span>
-      <span class="strip-item">Conseil Stratégique</span><span class="strip-dot">·</span>
-      <span class="strip-item">Contentieux</span><span class="strip-dot">·</span>
-      <span class="strip-item">Droit des Affaires</span><span class="strip-dot">·</span>
-      <span class="strip-item">Droit Pénal</span><span class="strip-dot">·</span>
-      <span class="strip-item">Droit Immobilier</span><span class="strip-dot">·</span>
-      <span class="strip-item">Droit de la Famille</span><span class="strip-dot">·</span>
-      <span class="strip-item">Excellence Juridique</span><span class="strip-dot">·</span>
-      <span class="strip-item">Conseil Stratégique</span><span class="strip-dot">·</span>
-      <span class="strip-item">Contentieux</span><span class="strip-dot">·</span>
+    <div class="h-stats">
+      <div><div class="hs-n stat-n" data-count="23" data-suffix="+">23<em>+</em></div><div class="hs-l">Années d'expérience</div></div>
+      <div><div class="hs-n stat-n" data-count="6" data-suffix="">6</div><div class="hs-l">Domaines d'expertise</div></div>
+      <div><div class="hs-n stat-n" data-count="97" data-suffix="%">97<em>%</em></div><div class="hs-l">Clients satisfaits</div></div>
     </div>
   </div>
-
-  <!-- ── SERVICES ──────────────────────────────── -->
-  <section id="services">
-    <div class="wrap">
-      <div class="svc-head">
-        <div>
-          <p class="tag rv">Domaines d'expertise</p>
-          <h2 class="h2 rv d1">Quatre piliers,<br><em>une seule ambition</em></h2>
-        </div>
-        <p class="rv d2" style="font-size:.97rem;font-weight:300;color:var(--mid);line-height:1.9;">
-          Notre cabinet intervient dans des domaines du droit complémentaires, pour vous offrir une couverture juridique globale et cohérente.
-        </p>
+  <div class="h-right">
+    <div class="h-visual-frame" id="hframe">
+      <div class="h-deco-corner"></div>
+      <div class="h-deco-corner-bl"></div>
+      <div class="h-visual-inner">
+        <svg class="h-emblem" viewBox="0 0 80 66" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="40" y1="5" x2="40" y2="60" stroke="rgba(27,58,107,.28)" stroke-width="1.8"/>
+          <line x1="14" y1="18" x2="66" y2="18" stroke="rgba(27,58,107,.28)" stroke-width="1.8"/>
+          <circle cx="40" cy="6" r="4" fill="rgba(201,168,76,.3)" stroke="rgba(201,168,76,.6)" stroke-width="1.5"/>
+          <line x1="14" y1="18" x2="5" y2="37" stroke="rgba(27,58,107,.22)" stroke-width="1.6"/>
+          <line x1="66" y1="18" x2="75" y2="37" stroke="rgba(27,58,107,.22)" stroke-width="1.6"/>
+          <line x1="2" y1="37" x2="24" y2="37" stroke="rgba(27,58,107,.28)" stroke-width="1.6"/>
+          <path d="M2 37 Q2 47 13 47 Q24 47 24 37" stroke="rgba(27,58,107,.28)" stroke-width="1.6" fill="rgba(201,168,76,.08)"/>
+          <line x1="56" y1="37" x2="78" y2="37" stroke="rgba(27,58,107,.28)" stroke-width="1.6"/>
+          <path d="M56 37 Q56 47 67 47 Q78 47 78 37" stroke="rgba(27,58,107,.28)" stroke-width="1.6" fill="rgba(201,168,76,.08)"/>
+          <line x1="29" y1="60" x2="51" y2="60" stroke="rgba(27,58,107,.28)" stroke-width="1.8"/>
+        </svg>
+        <div class="h-emblem-name">Moreau <em>&amp;</em> Associés</div>
+        <div class="h-emblem-sep"></div>
+        <div class="h-visual-sub">Cabinet d'Avocats · Paris</div>
       </div>
-
-      <div class="svc-grid">
-
-        <div class="svc-card rv">
-          <div class="sc-n">01</div>
-          <div class="sc-icon">
-            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
-          </div>
-          <div class="sc-label">Domaine 01</div>
-          <h3 class="sc-title">Droit des<br>Affaires</h3>
-          <p class="sc-desc">Conseil et défense des entreprises dans toutes leurs opérations : création, contrats commerciaux, fusions-acquisitions, litiges inter-entreprises.</p>
-          <div class="sc-items">
-            <div class="si">Droit des sociétés et gouvernance</div>
-            <div class="si">Contrats commerciaux</div>
-            <div class="si">Fusions &amp; acquisitions</div>
-            <div class="si">Contentieux commercial</div>
-          </div>
-        </div>
-
-        <div class="svc-card rv d1">
-          <div class="sc-n">02</div>
-          <div class="sc-icon">
-            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <div class="sc-label">Domaine 02</div>
-          <h3 class="sc-title">Droit<br>Pénal</h3>
-          <p class="sc-desc">Défense pénale des personnes physiques et morales, de la garde à vue à l'appel. Assistance à toutes les étapes de la procédure judiciaire.</p>
-          <div class="sc-items">
-            <div class="si">Droit pénal général</div>
-            <div class="si">Droit pénal des affaires</div>
-            <div class="si">Assistance garde à vue</div>
-            <div class="si">Droit pénal médical</div>
-          </div>
-        </div>
-
-        <div class="svc-card rv d2">
-          <div class="sc-n">03</div>
-          <div class="sc-icon">
-            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          </div>
-          <div class="sc-label">Domaine 03</div>
-          <h3 class="sc-title">Droit<br>Immobilier</h3>
-          <p class="sc-desc">Accompagnement dans toutes vos opérations immobilières : acquisition, construction, baux, copropriété, contentieux immobilier.</p>
-          <div class="sc-items">
-            <div class="si">Transactions &amp; due diligence</div>
-            <div class="si">Baux commerciaux et d'habitation</div>
-            <div class="si">Droit de la construction</div>
-            <div class="si">Copropriété &amp; urbanisme</div>
-          </div>
-        </div>
-
-        <div class="svc-card rv d3">
-          <div class="sc-n">04</div>
-          <div class="sc-icon">
-            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-          </div>
-          <div class="sc-label">Domaine 04</div>
-          <h3 class="sc-title">Droit de<br>la Famille</h3>
-          <p class="sc-desc">Protection de vos intérêts et de ceux de vos proches dans les moments difficiles : divorce, garde d'enfants, successions, régimes matrimoniaux.</p>
-          <div class="sc-items">
-            <div class="si">Divorce &amp; séparation</div>
-            <div class="si">Garde des enfants &amp; autorité parentale</div>
-            <div class="si">Successions &amp; donations</div>
-            <div class="si">Régimes matrimoniaux</div>
-          </div>
-        </div>
-
-      </div>
+      <div class="h-badge">Fondé en 2001</div>
     </div>
-  </section>
-
-  <!-- ── ABOUT ──────────────────────────────────── -->
-  <section id="about">
-    <div class="about-bg">LA</div>
-    <div class="wrap">
-      <div class="about-grid">
-
-        <div class="ab-img rvl">
-          <div class="ab-frame">
-            <div class="ab-frame-inner">
-              <!-- Replace src with actual photo -->
-              <img src="" alt="Cabinet Lefèvre &amp; Associés" onerror="this.style.display='none'"/>
-              <div class="ab-placeholder">L&amp;A</div>
-            </div>
-          </div>
-          <div class="ab-deco-line"></div>
-          <div class="ab-tag">Fondé en 1998</div>
-        </div>
-
-        <div class="ab-content">
-          <p class="tag rv">Le cabinet</p>
-          <h2 class="h2 wh rv d1">Au service de<br><em>votre justice</em></h2>
-          <blockquote class="ab-quote rv d2">
-            « La loi est l'expression de la volonté générale — nous en sommes les gardiens. »
-          </blockquote>
-          <div class="ab-body rv d3">
-            <p>Fondé en 1998 par Maître Isabelle Lefèvre, le cabinet Lefèvre &amp; Associés s'est imposé comme l'une des références parisiennes en droit des affaires, droit pénal et droit immobilier.</p>
-            <p>Notre approche est fondée sur l'écoute, la rigueur et un engagement total envers nos clients. Chaque dossier est traité avec la même exigence, qu'il s'agisse d'un particulier ou d'un grand groupe.</p>
-          </div>
-          <div class="ab-vals rv d4">
-            <div class="ab-val">
-              <div class="av-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-              <div class="av-title">Rigueur</div>
-              <div class="av-text">Chaque dossier analysé avec la plus grande précision juridique.</div>
-            </div>
-            <div class="ab-val">
-              <div class="av-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
-              <div class="av-title">Réactivité</div>
-              <div class="av-text">Disponibles et réactifs pour répondre à vos urgences juridiques.</div>
-            </div>
-            <div class="ab-val">
-              <div class="av-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
-              <div class="av-title">Proximité</div>
-              <div class="av-text">Une relation humaine et personnalisée avec chaque client.</div>
-            </div>
-            <div class="ab-val">
-              <div class="av-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
-              <div class="av-title">Excellence</div>
-              <div class="av-text">26 ans d'expertise au service de vos intérêts.</div>
-            </div>
-          </div>
-        </div>
-
-      </div>
+    <div class="h-scroll">
+      <span class="h-scroll-lbl">Défiler</span>
+      <div class="h-scroll-bar"></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ── NUMBERS ────────────────────────────────── -->
-  <section id="numbers">
-    <div class="wrap">
-      <div class="num-grid">
-        <div class="num-card rv">
-          <div class="nc-n">26<em>+</em></div>
-          <div class="nc-l">Années d'expérience</div>
-          <div class="nc-bar"></div>
+<!-- MARQUEE -->
+<div id="strip">
+  <div class="strip-track">
+    <span class="strip-item">Droit des Affaires</span><span class="strip-dot"> · </span>
+    <span class="strip-item">Droit Pénal</span><span class="strip-dot"> · </span>
+    <span class="strip-item">Droit Immobilier</span><span class="strip-dot"> · </span>
+    <span class="strip-item">Droit de la Famille</span><span class="strip-dot"> · </span>
+    <span class="strip-item">Droit du Travail</span><span class="strip-dot"> · </span>
+    <span class="strip-item">Droit Fiscal</span><span class="strip-dot"> · </span>
+    <span class="strip-item">Excellence Juridique</span><span class="strip-dot"> · </span>
+    <span class="strip-item">Conseil Stratégique</span><span class="strip-dot"> · </span>
+    <span class="strip-item">Droit des Affaires</span><span class="strip-dot"> · </span>
+    <span class="strip-item">Droit Pénal</span><span class="strip-dot"> · </span>
+    <span class="strip-item">Droit Immobilier</span><span class="strip-dot"> · </span>
+    <span class="strip-item">Droit de la Famille</span><span class="strip-dot"> · </span>
+    <span class="strip-item">Droit du Travail</span><span class="strip-dot"> · </span>
+    <span class="strip-item">Droit Fiscal</span><span class="strip-dot"> · </span>
+    <span class="strip-item">Excellence Juridique</span><span class="strip-dot"> · </span>
+    <span class="strip-item">Conseil Stratégique</span><span class="strip-dot"> · </span>
+  </div>
+</div>
+
+<div class="section-sep"></div>
+
+<!-- DOMAINES -->
+<section id="domaines">
+  <div class="wrap">
+    <div class="dom-head">
+      <div>
+        <p class="tag">Domaines d'expertise</p>
+        <h2 class="h2 h2-anim">Six piliers,<br><em>une seule ambition</em></h2>
+      </div>
+      <p class="section-lead">Notre cabinet intervient dans des domaines du droit complémentaires, pour vous offrir une couverture juridique globale et cohérente adaptée à chaque situation.</p>
+    </div>
+
+    <div class="dom-grid">
+      <div class="dom-card">
+        <div class="dc-bar"></div>
+        <div class="dc-n">01</div>
+        <div class="dc-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div>
+        <div class="dc-cat">Entreprises &amp; Sociétés</div>
+        <h3 class="dc-title">Droit des Affaires</h3>
+        <p class="dc-desc">Conseil et défense des entreprises dans toutes leurs opérations : création, contrats commerciaux, fusions-acquisitions, litiges inter-entreprises.</p>
+        <div class="dc-items">
+          <div class="di">Droit des sociétés et gouvernance</div>
+          <div class="di">Contrats commerciaux</div>
+          <div class="di">Fusions &amp; acquisitions</div>
+          <div class="di">Contentieux commercial</div>
         </div>
-        <div class="num-card rv d1">
-          <div class="nc-n">1<em>200</em></div>
-          <div class="nc-l">Dossiers traités</div>
-          <div class="nc-bar"></div>
+      </div>
+      <div class="dom-card">
+        <div class="dc-bar"></div>
+        <div class="dc-n">02</div>
+        <div class="dc-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="dc-cat">Défense pénale</div>
+        <h3 class="dc-title">Droit Pénal</h3>
+        <p class="dc-desc">Défense pénale des personnes physiques et morales, de la garde à vue à l'appel. Assistance à toutes les étapes de la procédure judiciaire.</p>
+        <div class="dc-items">
+          <div class="di">Droit pénal général</div>
+          <div class="di">Droit pénal des affaires</div>
+          <div class="di">Assistance garde à vue</div>
+          <div class="di">Droit pénal médical</div>
         </div>
-        <div class="num-card rv d2">
-          <div class="nc-n">8</div>
-          <div class="nc-l">Avocats associés</div>
-          <div class="nc-bar"></div>
+      </div>
+      <div class="dom-card">
+        <div class="dc-bar"></div>
+        <div class="dc-n">03</div>
+        <div class="dc-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <div class="dc-cat">Transactions &amp; Biens</div>
+        <h3 class="dc-title">Droit Immobilier</h3>
+        <p class="dc-desc">Accompagnement dans toutes vos opérations immobilières : acquisition, construction, baux, copropriété, contentieux immobilier.</p>
+        <div class="dc-items">
+          <div class="di">Transactions &amp; due diligence</div>
+          <div class="di">Baux commerciaux et d'habitation</div>
+          <div class="di">Droit de la construction</div>
+          <div class="di">Copropriété &amp; urbanisme</div>
         </div>
-        <div class="num-card rv d3">
-          <div class="nc-n">98<em>%</em></div>
-          <div class="nc-l">Taux de satisfaction</div>
-          <div class="nc-bar"></div>
+      </div>
+      <div class="dom-card">
+        <div class="dc-bar"></div>
+        <div class="dc-n">04</div>
+        <div class="dc-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div class="dc-cat">Personnes &amp; Famille</div>
+        <h3 class="dc-title">Droit de la Famille</h3>
+        <p class="dc-desc">Protection de vos intérêts et de ceux de vos proches : divorce, garde d'enfants, successions, régimes matrimoniaux.</p>
+        <div class="dc-items">
+          <div class="di">Divorce &amp; séparation</div>
+          <div class="di">Garde des enfants &amp; autorité parentale</div>
+          <div class="di">Successions &amp; donations</div>
+          <div class="di">Régimes matrimoniaux</div>
+        </div>
+      </div>
+      <div class="dom-card">
+        <div class="dc-bar"></div>
+        <div class="dc-n">05</div>
+        <div class="dc-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div class="dc-cat">Relations professionnelles</div>
+        <h3 class="dc-title">Droit du Travail</h3>
+        <p class="dc-desc">Conseil aux employeurs et salariés : contrats, licenciements, harcèlement et contentieux prud'homal. Approche amiable privilégiée.</p>
+        <div class="dc-items">
+          <div class="di">Contrats de travail</div>
+          <div class="di">Licenciements &amp; ruptures conventionnelles</div>
+          <div class="di">Harcèlement &amp; discrimination</div>
+          <div class="di">Contentieux prud'homal</div>
+        </div>
+      </div>
+      <div class="dom-card">
+        <div class="dc-bar"></div>
+        <div class="dc-n">06</div>
+        <div class="dc-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+        <div class="dc-cat">Fiscalité &amp; Patrimoine</div>
+        <h3 class="dc-title">Droit Fiscal</h3>
+        <p class="dc-desc">Optimisation fiscale, contrôles fiscaux, contentieux et planification patrimoniale pour particuliers et entreprises.</p>
+        <div class="dc-items">
+          <div class="di">Optimisation fiscale</div>
+          <div class="di">Contrôles &amp; redressements fiscaux</div>
+          <div class="di">TVA &amp; fiscalité internationale</div>
+          <div class="di">Planification patrimoniale</div>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- ── TEAM ───────────────────────────────────── -->
-  <section id="team">
-    <div class="wrap">
-      <div class="team-head">
-        <p class="tag rv">L'équipe</p>
-        <h2 class="h2 rv d1">Des avocats à votre<br><em>service</em></h2>
-      </div>
-      <div class="team-grid">
-
-        <div class="tm-card rv">
-          <div class="tm-photo">
-            <div class="tm-ph-placeholder"><span>IL</span></div>
-            <div class="tm-overlay">
-              <a href="mailto:i.lefevre@cabinet-la.fr">
-                Contacter
-                <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round"/></svg>
-              </a>
-            </div>
-          </div>
-          <div class="tm-info">
-            <div class="tm-name">Maître Isabelle Lefèvre</div>
-            <div class="tm-role">Associée fondatrice</div>
-            <div class="tm-spec">Spécialiste en droit pénal et droit pénal des affaires. Barreau de Paris depuis 1997.</div>
-          </div>
+    <!-- FAQ -->
+    <div class="faq-wrap">
+      <h3 class="faq-heading">Questions fréquentes</h3>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">Comment se déroule la première consultation ?<div class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></button>
+          <div class="faq-a"><div class="faq-a-inner">La première consultation est confidentielle et sans engagement. Elle dure environ une heure. Nos avocats analysent votre situation, évaluent les enjeux et vous proposent une stratégie adaptée. Les honoraires sont fixés à l'avance et communiqués dès la prise de rendez-vous.</div></div>
         </div>
-
-        <div class="tm-card rv d1">
-          <div class="tm-photo">
-            <div class="tm-ph-placeholder"><span>NM</span></div>
-            <div class="tm-overlay">
-              <a href="mailto:n.martin@cabinet-la.fr">
-                Contacter
-                <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round"/></svg>
-              </a>
-            </div>
-          </div>
-          <div class="tm-info">
-            <div class="tm-name">Maître Nicolas Martin</div>
-            <div class="tm-role">Associé</div>
-            <div class="tm-spec">Expert en droit des affaires et fusions-acquisitions. Ancien avocat chez un magic circle londonien.</div>
-          </div>
+        <div class="faq-item">
+          <button class="faq-q">Quels sont vos honoraires ?<div class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></button>
+          <div class="faq-a"><div class="faq-a-inner">Nos honoraires sont fixés en toute transparence lors de la première consultation. Ils peuvent être calculés au temps passé ou sous forme de forfait selon la nature du dossier. Une convention d'honoraires signée est établie avant toute intervention.</div></div>
         </div>
-
-        <div class="tm-card rv d2">
-          <div class="tm-photo">
-            <div class="tm-ph-placeholder"><span>SB</span></div>
-            <div class="tm-overlay">
-              <a href="mailto:s.bernard@cabinet-la.fr">
-                Contacter
-                <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round"/></svg>
-              </a>
-            </div>
-          </div>
-          <div class="tm-info">
-            <div class="tm-name">Maître Sophie Bernard</div>
-            <div class="tm-role">Associée</div>
-            <div class="tm-spec">Spécialiste en droit de la famille et droit immobilier. Médiateur certifiée.</div>
-          </div>
+        <div class="faq-item">
+          <button class="faq-q">Intervenez-vous en dehors de Paris ?<div class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></button>
+          <div class="faq-a"><div class="faq-a-inner">Oui, notre cabinet intervient sur l'ensemble du territoire national. Nous plaidons devant les juridictions parisiennes mais également devant les cours d'appel et le Conseil d'État. Des consultations à distance sont possibles via visioconférence.</div></div>
         </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ── PROCESS ────────────────────────────────── -->
-  <section id="process">
-    <div class="wrap">
-      <div class="proc-head">
-        <div>
-          <p class="tag rv">Notre approche</p>
-          <h2 class="h2 rv d1">Un accompagnement<br><em>sur mesure</em></h2>
+        <div class="faq-item">
+          <button class="faq-q">Quelle est la durée moyenne d'un dossier ?<div class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></button>
+          <div class="faq-a"><div class="faq-a-inner">La durée varie selon la complexité de l'affaire et la juridiction compétente. Un règlement amiable peut intervenir en quelques semaines, tandis qu'une procédure judiciaire peut s'étendre de 12 à 36 mois. Nous vous informons des délais prévisibles dès le départ.</div></div>
         </div>
-        <p class="rv d2" style="font-size:.97rem;font-weight:300;color:var(--mid);line-height:1.9;align-self:flex-end;">
-          Chaque dossier suit un processus rigoureux, conçu pour maximiser vos chances de succès.
-        </p>
-      </div>
-
-      <div class="proc-list">
-        <div class="proc-item rv">
-          <div class="pi-n">01</div>
-          <div>
-            <div class="pi-title">Consultation initiale</div>
-            <p class="pi-desc">Un premier rendez-vous confidentiel pour analyser votre situation, évaluer les enjeux et définir ensemble la meilleure stratégie juridique. Sans engagement.</p>
-          </div>
-        </div>
-        <div class="proc-item rv d1">
-          <div class="pi-n">02</div>
-          <div>
-            <div class="pi-title">Analyse &amp; stratégie</div>
-            <p class="pi-desc">Nos avocats étudient en profondeur votre dossier, la jurisprudence applicable et construisent une stratégie de défense ou de conseil personnalisée.</p>
-          </div>
-        </div>
-        <div class="proc-item rv d2">
-          <div class="pi-n">03</div>
-          <div>
-            <div class="pi-title">Action &amp; défense</div>
-            <p class="pi-desc">Nous agissons avec détermination — négociation, rédaction d'actes, plaidoirie, recours — en vous tenant informé à chaque étape de la procédure.</p>
-          </div>
-        </div>
-        <div class="proc-item rv d3">
-          <div class="pi-n">04</div>
-          <div>
-            <div class="pi-title">Suivi &amp; résolution</div>
-            <p class="pi-desc">Nous assurons un suivi rigoureux jusqu'à la résolution complète de votre affaire, et restons disponibles pour tout besoin ultérieur.</p>
-          </div>
+        <div class="faq-item">
+          <button class="faq-q">Proposez-vous l'aide juridictionnelle ?<div class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></button>
+          <div class="faq-a"><div class="faq-a-inner">Oui, notre cabinet accepte les dossiers sous aide juridictionnelle totale ou partielle. Contactez-nous pour vérifier votre éligibilité et étudier les modalités de notre intervention selon votre situation.</div></div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ── CONTACT ────────────────────────────────── -->
-  <section id="contact">
-    <div class="wrap">
-      <div class="ct-grid">
+<div class="section-sep"></div>
 
-        <div class="ct-left">
-          <p class="tag rv">Contact</p>
-          <h2 class="h2 wh rv d1">Parlons de<br><em>votre dossier</em></h2>
-          <div class="red-line rv d2"></div>
-          <p class="rv d3" style="font-size:.97rem;font-weight:300;color:rgba(255,255,255,.45);line-height:1.9;max-width:420px;">
-            Première consultation offerte. Contactez-nous pour un rendez-vous confidentiel avec l'un de nos avocats.
-          </p>
+<!-- TEAM -->
+<section id="team">
+  <div class="wrap">
+    <div class="team-head">
+      <p class="tag">L'équipe</p>
+      <h2 class="h2 h2-anim">Quatre avocats à votre<br><em>service</em></h2>
+    </div>
+    <div class="team-grid">
+      <div class="tm-card">
+        <div class="tm-photo">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=533&fit=crop&crop=face&auto=format&q=85" alt="Maître Élodie Moreau"/>
+          <div class="tm-ph-em">EM</div>
+          <div class="tm-overlay"><a href="mailto:e.moreau@moreau-associes.fr">Contacter <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round"/></svg></a></div>
+        </div>
+        <div class="tm-info">
+          <div class="tm-name">Maître Élodie Moreau</div>
+          <div class="tm-role">Associée fondatrice</div>
+          <div class="tm-spec">Droit des Affaires · Droit Fiscal</div>
+          <div class="tm-bio">Diplômée de Paris I Panthéon-Sorbonne, elle a fondé le cabinet en 2001 après dix ans dans un cabinet international. Reconnue pour sa rigueur et sa maîtrise du droit des sociétés.</div>
+        </div>
+      </div>
+      <div class="tm-card">
+        <div class="tm-photo">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=533&fit=crop&crop=face&auto=format&q=85" alt="Maître Thomas Renard"/>
+          <div class="tm-ph-em">TR</div>
+          <div class="tm-overlay"><a href="mailto:t.renard@moreau-associes.fr">Contacter <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round"/></svg></a></div>
+        </div>
+        <div class="tm-info">
+          <div class="tm-name">Maître Thomas Renard</div>
+          <div class="tm-role">Associé</div>
+          <div class="tm-spec">Droit Pénal · Droit Pénal des Affaires</div>
+          <div class="tm-bio">Ancien substitut du procureur, il apporte une connaissance inégalée du système judiciaire pénal. Inscrit au Barreau de Paris depuis 2005, spécialiste des affaires complexes.</div>
+        </div>
+      </div>
+      <div class="tm-card">
+        <div class="tm-photo">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=533&fit=crop&crop=face&auto=format&q=85" alt="Maître Claire Dupont"/>
+          <div class="tm-ph-em">CD</div>
+          <div class="tm-overlay"><a href="mailto:c.dupont@moreau-associes.fr">Contacter <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round"/></svg></a></div>
+        </div>
+        <div class="tm-info">
+          <div class="tm-name">Maître Claire Dupont</div>
+          <div class="tm-role">Associée</div>
+          <div class="tm-spec">Droit de la Famille · Droit du Travail</div>
+          <div class="tm-bio">Médiatrice certifiée et spécialiste du droit de la famille, elle accompagne ses clients avec empathie. Intervient également en droit du travail avec une approche privilégiant le dialogue.</div>
+        </div>
+      </div>
+      <div class="tm-card">
+        <div class="tm-photo">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=533&fit=crop&crop=face&auto=format&q=85" alt="Maître Antoine Leblanc"/>
+          <div class="tm-ph-em">AL</div>
+          <div class="tm-overlay"><a href="mailto:a.leblanc@moreau-associes.fr">Contacter <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round"/></svg></a></div>
+        </div>
+        <div class="tm-info">
+          <div class="tm-name">Maître Antoine Leblanc</div>
+          <div class="tm-role">Associé</div>
+          <div class="tm-spec">Droit Immobilier · Droit de la Construction</div>
+          <div class="tm-bio">Spécialisé dans les transactions immobilières complexes, il conseille promoteurs et investisseurs. Membre de la Commission Immobilier du Barreau de Paris depuis 2010.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-          <div class="ct-items rv d4">
-            <div class="ct-item">
-              <div class="ct-ico">
-                <svg viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.5" stroke-linecap="round">
-                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.78a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
-                </svg>
-              </div>
-              <div>
-                <div class="ct-lbl">Téléphone</div>
-                <div class="ct-val"><a href="tel:+33140000000">+33 1 40 00 00 00</a></div>
-              </div>
-            </div>
-            <div class="ct-item">
-              <div class="ct-ico">
-                <svg viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.5" stroke-linecap="round">
-                  <rect x="3" y="5" width="18" height="14" rx="2"/>
-                  <polyline points="3,5 12,13 21,5"/>
-                </svg>
-              </div>
-              <div>
-                <div class="ct-lbl">Email</div>
-                <div class="ct-val"><a href="mailto:contact@cabinet-la.fr">contact@cabinet-la.fr</a></div>
-              </div>
-            </div>
-            <div class="ct-item">
-              <div class="ct-ico">
-                <svg viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.5" stroke-linecap="round">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
-                  <circle cx="12" cy="10" r="3"/>
-                </svg>
-              </div>
-              <div>
-                <div class="ct-lbl">Adresse</div>
-                <div class="ct-val">12 rue de la Paix, 75001 Paris</div>
-              </div>
-            </div>
+<div class="section-sep"></div>
+
+<!-- AVIS CLIENTS -->
+<section id="avis">
+  <div class="wrap">
+    <div class="avis-head">
+      <p class="tag">Avis clients</p>
+      <h2 class="h2 h2-anim">Ce que disent<br><em>nos clients</em></h2>
+    </div>
+    <div class="avis-grid">
+      <div class="avis-card">
+        <div class="avis-qmark">"</div>
+        <div class="avis-stars">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="avis-text">« Maître Moreau a géré la cession de mon entreprise avec une précision remarquable. Disponible, stratégique et d'une efficacité redoutable. Je recommande vivement ce cabinet. »</p>
+        <div class="avis-sep"></div>
+        <div class="avis-author"><div class="avis-avatar"><span>JP</span></div><div><div class="avis-name">Jean-Pierre Aumont</div><div class="avis-job">Dirigeant d'entreprise</div></div></div>
+      </div>
+      <div class="avis-card">
+        <div class="avis-qmark">"</div>
+        <div class="avis-stars">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="avis-text">« Une procédure de divorce difficile traitée avec beaucoup d'humanité par Maître Dupont. Elle a su défendre mes intérêts tout en préservant ma relation avec mes enfants. Merci infiniment. »</p>
+        <div class="avis-sep"></div>
+        <div class="avis-author"><div class="avis-avatar"><span>ML</span></div><div><div class="avis-name">Marie Lefranc</div><div class="avis-job">Enseignante</div></div></div>
+      </div>
+      <div class="avis-card">
+        <div class="avis-qmark">"</div>
+        <div class="avis-stars">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="avis-text">« Maître Renard m'a défendu dans une affaire pénale complexe avec une stratégie imparable. Sa connaissance du système judiciaire est impressionnante. Je lui dois ma tranquillité d'esprit. »</p>
+        <div class="avis-sep"></div>
+        <div class="avis-author"><div class="avis-avatar"><span>FC</span></div><div><div class="avis-name">François Castaing</div><div class="avis-job">Médecin</div></div></div>
+      </div>
+      <div class="avis-card">
+        <div class="avis-qmark">"</div>
+        <div class="avis-stars">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="avis-text">« Excellent accompagnement lors de l'acquisition de mon immeuble. Maître Leblanc a identifié des risques que je n'aurais jamais vus seul. Son expertise a été décisive dans la négociation. »</p>
+        <div class="avis-sep"></div>
+        <div class="avis-author"><div class="avis-avatar"><span>SV</span></div><div><div class="avis-name">Stéphanie Vidal</div><div class="avis-job">Investisseure immobilière</div></div></div>
+      </div>
+      <div class="avis-card">
+        <div class="avis-qmark">"</div>
+        <div class="avis-stars">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="avis-text">« Suite à un contrôle fiscal, Maître Moreau a négocié avec l'administration et réduit considérablement les redressements. Un cabinet de confiance pour toutes les questions fiscales complexes. »</p>
+        <div class="avis-sep"></div>
+        <div class="avis-author"><div class="avis-avatar"><span>PB</span></div><div><div class="avis-name">Patrick Bonnet</div><div class="avis-job">Gérant de PME</div></div></div>
+      </div>
+      <div class="avis-card">
+        <div class="avis-qmark">"</div>
+        <div class="avis-stars">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="avis-text">« Licenciée injustement, Maître Dupont a défendu ma cause aux Prud'hommes avec brio. J'ai obtenu gain de cause et une indemnisation bien supérieure à mes espérances. Un cabinet exceptionnel. »</p>
+        <div class="avis-sep"></div>
+        <div class="avis-author"><div class="avis-avatar"><span>NR</span></div><div><div class="avis-name">Nathalie Robin</div><div class="avis-job">Cadre commerciale</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="ct-grid">
+      <div class="ct-left">
+        <p class="tag">Contact</p>
+        <h2 class="h2 h2-anim">Parlons de<br><em>votre dossier</em></h2>
+        <p class="ct-desc">Première consultation offerte. Contactez-nous pour un rendez-vous confidentiel avec l'un de nos avocats spécialisés.</p>
+        <div class="ct-items">
+          <div class="ct-item">
+            <div class="ct-ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.78a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+            <div><div class="ct-lbl">Téléphone</div><div class="ct-val"><a href="tel:+33140000000">+33 1 40 00 00 00</a></div></div>
           </div>
-
-          <div class="ct-socials rv d5">
-            <a class="ct-soc" href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
-              <svg viewBox="0 0 24 24" fill="rgba(255,255,255,.55)" stroke="none">
-                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
-                <circle cx="4" cy="4" r="2"/>
-              </svg>
-            </a>
-            <a class="ct-soc" href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter">
-              <svg viewBox="0 0 24 24" fill="rgba(255,255,255,.55)" stroke="none">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-              </svg>
-            </a>
-            <a class="ct-soc" href="mailto:contact@cabinet-la.fr" aria-label="Email">
-              <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5" stroke-linecap="round">
-                <rect x="3" y="5" width="18" height="14" rx="2"/>
-                <polyline points="3,5 12,13 21,5"/>
-              </svg>
-            </a>
+          <div class="ct-item">
+            <div class="ct-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3,5 12,13 21,5"/></svg></div>
+            <div><div class="ct-lbl">Email</div><div class="ct-val"><a href="mailto:contact@moreau-associes.fr">contact@moreau-associes.fr</a></div></div>
+          </div>
+          <div class="ct-item">
+            <div class="ct-ico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><div class="ct-lbl">Adresse</div><div class="ct-val">28 avenue de l'Opéra<br>75001 Paris</div></div>
+          </div>
+          <div class="ct-item">
+            <div class="ct-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+            <div><div class="ct-lbl">Horaires</div><div class="ct-val">Lun – Ven : 9h00 – 19h00</div></div>
           </div>
         </div>
-
-        <div class="rv d2">
-          <form class="ct-form" id="cform">
-            <div class="ct-row2">
-              <div class="fg"><input type="text" placeholder="Prénom" required></div>
-              <div class="fg"><input type="text" placeholder="Nom" required></div>
-            </div>
-            <div class="fg"><input type="email" placeholder="Email" required></div>
-            <div class="fg"><input type="tel" placeholder="Téléphone"></div>
+      </div>
+      <div>
+        <form class="ct-form" id="cform">
+          <div class="ct-row2">
             <div class="fg">
-              <select style="width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(185,20,20,.14);padding:18px 20px;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:300;color:rgba(255,255,255,.55);outline:none;-webkit-appearance:none;appearance:none;cursor:pointer;transition:border-color .35s;">
-                <option value="" style="background:#111116">Domaine concerné</option>
-                <option value="affaires" style="background:#111116">Droit des Affaires</option>
-                <option value="penal" style="background:#111116">Droit Pénal</option>
-                <option value="immobilier" style="background:#111116">Droit Immobilier</option>
-                <option value="famille" style="background:#111116">Droit de la Famille</option>
-                <option value="autre" style="background:#111116">Autre</option>
-              </select>
+              <input type="text" id="f-nom" placeholder=" " required>
+              <label for="f-nom">Nom</label>
             </div>
-            <div class="fg"><textarea placeholder="Décrivez brièvement votre situation…"></textarea></div>
-            <button type="submit" class="f-btn" id="fsub">Envoyer ma demande</button>
-          </form>
-        </div>
-
+            <div class="fg">
+              <input type="text" id="f-prenom" placeholder=" " required>
+              <label for="f-prenom">Prénom</label>
+            </div>
+          </div>
+          <div class="fg">
+            <input type="email" id="f-email" placeholder=" " required>
+            <label for="f-email">Email</label>
+          </div>
+          <div class="fg">
+            <input type="tel" id="f-tel" placeholder=" ">
+            <label for="f-tel">Téléphone</label>
+          </div>
+          <div class="fg">
+            <select id="f-objet">
+              <option value="">Sélectionnez un domaine</option>
+              <option value="affaires">Droit des Affaires</option>
+              <option value="penal">Droit Pénal</option>
+              <option value="immobilier">Droit Immobilier</option>
+              <option value="famille">Droit de la Famille</option>
+              <option value="travail">Droit du Travail</option>
+              <option value="fiscal">Droit Fiscal</option>
+              <option value="autre">Autre</option>
+            </select>
+            <label for="f-objet">Objet</label>
+          </div>
+          <div class="fg">
+            <textarea id="f-msg" placeholder=" "></textarea>
+            <label for="f-msg">Message</label>
+          </div>
+          <button type="submit" class="f-btn" id="fsub"><span>Envoyer ma demande</span></button>
+        </form>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ── FOOTER ─────────────────────────────────── -->
-  <footer>
-    <div class="wrap">
-      <div class="ft-inner">
-        <div class="ft-logo">Lefèvre <em>&amp;</em> Associés</div>
-        <div class="ft-copy">© 2026 Lefèvre &amp; Associés — Tous droits réservés</div>
-        <div class="ft-links">
-          <a href="#services">Domaines</a>
-          <a href="#team">L'équipe</a>
-          <a href="#contact">Contact</a>
-        </div>
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="ft-inner">
+      <div class="ft-logo">Moreau <em>&amp;</em> Associés</div>
+      <div class="ft-copy">© 2026 Moreau &amp; Associés — Tous droits réservés</div>
+      <div class="ft-links">
+        <a href="#domaines">Domaines</a>
+        <a href="#team">L'équipe</a>
+        <a href="#avis">Avis</a>
+        <a href="#contact">Contact</a>
       </div>
     </div>
-  </footer>
+  </div>
+</footer>
 
-  <!-- ── SCRIPTS ───────────────────────────────── -->
-  <script>
-    /* Loader */
-    window.addEventListener('load', () => setTimeout(() => document.getElementById('load').classList.add('out'), 2000));
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  gsap.registerPlugin(ScrollTrigger);
 
-    /* Cursor */
-    const d1 = document.getElementById('c1');
-    const d2 = document.getElementById('c2');
-    let mx=0,my=0,rx=0,ry=0;
-    document.addEventListener('mousemove', e => {
-      mx=e.clientX; my=e.clientY;
-      d1.style.transform=`translate(${mx-4}px,${my-4}px)`;
+  /* ── Custom cursor ── */
+  const cur = document.getElementById('cur');
+  let cx = 0, cy = 0;
+  document.addEventListener('mousemove', e => {
+    cx = e.clientX; cy = e.clientY;
+    cur.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`;
+  });
+  document.querySelectorAll('a,button,.dom-card,.tm-card,.avis-card,.faq-q').forEach(el => {
+    el.addEventListener('mouseenter', () => cur.classList.add('hov'));
+    el.addEventListener('mouseleave', () => cur.classList.remove('hov'));
+  });
+
+  /* ── Progress bar ── */
+  const pbar = document.getElementById('pbar');
+  function updatePbar() {
+    const scrolled = window.scrollY;
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    pbar.style.width = (scrolled / total * 100) + '%';
+  }
+
+  /* ── Back to top ── */
+  const btt = document.getElementById('btt');
+  function updateBtt() {
+    btt.classList.toggle('vis', window.scrollY > 400);
+  }
+  btt.addEventListener('click', e => { e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); });
+
+  /* ── Nav scroll ── */
+  const nav = document.getElementById('nav');
+  function updateNav() { nav.classList.toggle('s', window.scrollY > 60); }
+
+  /* ── Hero parallax ── */
+  const hl = document.querySelector('.h-left');
+  const hframe = document.getElementById('hframe');
+  function updateParallax() {
+    const y = window.scrollY;
+    if (y < window.innerHeight) {
+      if (hl) hl.style.transform = `translateY(${y * .14}px)`;
+      if (hframe) hframe.style.transform = `translateY(${y * -.08}px)`;
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    updatePbar(); updateBtt(); updateNav(); updateParallax();
+  }, {passive:true});
+  updateNav();
+
+  /* ── Burger ── */
+  const burger = document.getElementById('burger');
+  const drawer = document.getElementById('drawer');
+  let dOpen = false;
+  burger.addEventListener('click', () => { dOpen = !dOpen; drawer.classList.toggle('o', dOpen); });
+  function cd() { dOpen = false; drawer.classList.remove('o'); }
+
+  /* ── H2 line-by-line animation ── */
+  document.querySelectorAll('.h2-anim').forEach(el => {
+    const parts = el.innerHTML.split('<br>');
+    el.innerHTML = parts.map(p => `<span class="lw"><span class="li">${p}</span></span>`).join('');
+    gsap.from(el.querySelectorAll('.li'), {
+      y:'110%', duration:.85, stagger:.1, ease:'power3.out',
+      scrollTrigger:{trigger:el, start:'top 88%', toggleActions:'play none none none'}
     });
-    (function raf(){
-      rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
-      d2.style.transform=`translate(${rx-17}px,${ry-17}px)`;
-      requestAnimationFrame(raf);
-    })();
-    document.querySelectorAll('a,button,.svc-card,.h-svc,.tm-card,.proc-item').forEach(el=>{
-      el.addEventListener('mouseenter',()=>document.body.classList.add('ch'));
-      el.addEventListener('mouseleave',()=>document.body.classList.remove('ch'));
+  });
+
+  /* ── GSAP section reveals ── */
+  gsap.utils.toArray('.dom-head, .team-head, .avis-head').forEach(head => {
+    const kids = Array.from(head.children);
+    gsap.from(kids, {
+      opacity:0, y:28, duration:.9, stagger:.15, ease:'power3.out',
+      scrollTrigger:{trigger:head, start:'top 86%', toggleActions:'play none none none'}
     });
+  });
 
-    /* Nav */
-    const nav = document.getElementById('nav');
-    window.addEventListener('scroll',()=>nav.classList.toggle('s',window.scrollY>60),{passive:true});
+  gsap.from('.dom-grid .dom-card', {
+    opacity:0, y:44, duration:.8, stagger:.08, ease:'power3.out',
+    scrollTrigger:{trigger:'.dom-grid', start:'top 80%', toggleActions:'play none none none'}
+  });
 
-    /* Burger */
-    const burger=document.getElementById('burger');
-    const drawer=document.getElementById('drawer');
-    let dOpen=false;
-    burger.addEventListener('click',()=>{dOpen=!dOpen;drawer.classList.toggle('o',dOpen);});
-    function cd(){dOpen=false;drawer.classList.remove('o');}
+  gsap.from('.faq-wrap', {
+    opacity:0, y:32, duration:.9, ease:'power3.out',
+    scrollTrigger:{trigger:'.faq-wrap', start:'top 84%', toggleActions:'play none none none'}
+  });
 
-    /* Reveal */
-    const obs=new IntersectionObserver(es=>{
-      es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');}});
-    },{threshold:.1,rootMargin:'0px 0px -52px 0px'});
-    document.querySelectorAll('.rv,.rvl,.rvr').forEach(el=>obs.observe(el));
+  gsap.from('.team-grid .tm-card', {
+    opacity:0, y:44, duration:.8, stagger:.1, ease:'power3.out',
+    scrollTrigger:{trigger:'.team-grid', start:'top 80%', toggleActions:'play none none none'}
+  });
 
-    /* Number bars */
-    const numObs=new IntersectionObserver(es=>{
-      es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});
-    },{threshold:.4});
-    document.querySelectorAll('.num-card').forEach(c=>numObs.observe(c));
+  gsap.from('.avis-grid .avis-card', {
+    opacity:0, y:44, duration:.8, stagger:.09, ease:'power3.out',
+    scrollTrigger:{trigger:'.avis-grid', start:'top 80%', toggleActions:'play none none none'}
+  });
 
-    /* Form */
-    document.getElementById('cform').addEventListener('submit',function(e){
-      e.preventDefault();
-      const b=document.getElementById('fsub');
-      b.textContent='Demande envoyée ✓';b.classList.add('ok');
-      setTimeout(()=>{b.textContent='Envoyer ma demande';b.classList.remove('ok');this.reset();},3500);
-    });
+  gsap.from('.ct-left', {
+    opacity:0, x:-36, duration:1, ease:'power3.out',
+    scrollTrigger:{trigger:'#contact', start:'top 76%', toggleActions:'play none none none'}
+  });
+  gsap.from('#contact form', {
+    opacity:0, x:36, duration:1, delay:.12, ease:'power3.out',
+    scrollTrigger:{trigger:'#contact', start:'top 76%', toggleActions:'play none none none'}
+  });
 
-    /* Smooth scroll */
-    document.querySelectorAll('a[href^="#"]').forEach(a=>{
-      a.addEventListener('click',e=>{
-        const t=document.querySelector(a.getAttribute('href'));
-        if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
-      });
-    });
-
-    /* Parallax hero left */
-    const hl=document.querySelector('.h-left');
-    window.addEventListener('scroll',()=>{
-      const y=window.scrollY;
-      if(y<window.innerHeight&&hl){
-        hl.style.transform=`translateY(${y*.22}px)`;
+  /* ── Stats counter ── */
+  const statEls = document.querySelectorAll('.stat-n');
+  const cntObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !entry.target.dataset.counted) {
+        entry.target.dataset.counted = '1';
+        const target = +entry.target.dataset.count;
+        const suffix = entry.target.dataset.suffix || '';
+        let cur = 0;
+        const duration = 1400;
+        const step = 14;
+        const inc = target / (duration / step);
+        const timer = setInterval(() => {
+          cur = Math.min(cur + inc, target);
+          const val = Math.floor(cur);
+          entry.target.innerHTML = suffix ? `${val}<em>${suffix}</em>` : `${val}`;
+          if (cur >= target) clearInterval(timer);
+        }, step);
       }
-    },{passive:true});
-  </script>
+    });
+  }, {threshold:.6});
+  statEls.forEach(el => cntObs.observe(el));
+
+  /* ── FAQ accordion ── */
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        gsap.to(i.querySelector('.faq-a'), {maxHeight:0, duration:.42, ease:'power3.inOut'});
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        const inner = item.querySelector('.faq-a-inner');
+        gsap.to(item.querySelector('.faq-a'), {maxHeight: inner.scrollHeight + 'px', duration:.42, ease:'power3.inOut'});
+      }
+    });
+  });
+
+  /* ── Form submit ── */
+  document.getElementById('cform').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const b = document.getElementById('fsub');
+    const s = b.querySelector('span');
+    b.disabled = true;
+    s.textContent = 'Envoi en cours…';
+    setTimeout(() => {
+      s.textContent = 'Demande envoyée ✓';
+      b.classList.add('ok');
+      setTimeout(() => {
+        s.textContent = 'Envoyer ma demande';
+        b.classList.remove('ok');
+        b.disabled = false;
+        this.reset();
+      }, 3200);
+    }, 900);
+  });
+
+  /* ── Smooth scroll ── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  });
+</script>
 </body>
 </html>

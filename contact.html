@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Contact — Cabinet Moreau & Associés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FAFAF7;--navy:#1B3A6B;--gold:#C9A84C;--gold2:#b8963e;
+  --text:#1a1a1a;--muted:#6b7280;
+  --r:16px;--rb:50px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --shadow:0 4px 24px rgba(27,58,107,.08);
+  --shadow-lg:0 16px 64px rgba(27,58,107,.14);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--cream);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden;cursor:none}
+
+/* ── Cursor ── */
+#cur{position:fixed;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .15s var(--ease),background .2s,width .2s,height .2s}
+#cur.hov{width:36px;height:36px;background:rgba(201,168,76,.25);border:1.5px solid var(--gold)}
+
+/* ── Progress bar ── */
+#pbar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;z-index:1001;transition:width .1s linear}
+
+/* ── Back to top ── */
+#btt{position:fixed;bottom:32px;right:32px;width:48px;height:48px;background:var(--navy);color:#fff;border:none;border-radius:50%;cursor:none;display:flex;align-items:center;justify-content:center;z-index:500;opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s;box-shadow:0 4px 16px rgba(27,58,107,.25)}
+#btt.vis{opacity:1;transform:translateY(0)}
+#btt:hover{background:var(--gold)}
+#btt svg{width:18px;height:18px}
+
+/* ── Nav ── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--cream);border-bottom:1px solid rgba(27,58,107,.08);transition:box-shadow .3s}
+#nav.scroll{box-shadow:0 2px 24px rgba(27,58,107,.1)}
+.nav-i{max-width:1280px;margin:auto;padding:0 40px;height:80px;display:flex;align-items:center;justify-content:space-between;gap:32px}
+.n-logo{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--navy);text-decoration:none;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.n-logo-accent{width:28px;height:28px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:#fff;letter-spacing:.05em;flex-shrink:0}
+.n-links{list-style:none;display:flex;align-items:center;gap:8px}
+.n-links a{text-decoration:none;font-size:.9rem;font-weight:500;color:var(--navy);padding:8px 14px;border-radius:30px;transition:background .2s,color .2s}
+.n-links a:hover,.n-links a.active{background:rgba(27,58,107,.07);color:var(--navy)}
+.n-cta{background:var(--navy);color:#fff!important;padding:10px 22px!important;border-radius:var(--rb)!important;font-weight:600!important;transition:background .25s,transform .2s!important}
+.n-cta:hover{background:var(--gold)!important;transform:scale(1.03)!important}
+.n-burger{display:none;flex-direction:column;gap:5px;cursor:none;padding:4px}
+.n-burger span{width:24px;height:2px;background:var(--navy);border-radius:2px;transition:all .3s}
+
+/* ── Drawer ── */
+#drawer{position:fixed;inset:0;z-index:99;background:var(--cream);transform:translateX(100%);transition:transform .4s var(--ease);display:flex;flex-direction:column;padding:120px 40px 60px}
+#drawer.open{transform:none}
+.d-links{list-style:none;display:flex;flex-direction:column;gap:4px}
+.d-links a{font-size:2rem;font-family:'Playfair Display',serif;font-weight:600;color:var(--navy);text-decoration:none;padding:8px 0;border-bottom:1px solid rgba(27,58,107,.1);display:block;transition:color .2s,padding-left .2s}
+.d-links a:hover{color:var(--gold);padding-left:8px}
+.d-cta{margin-top:32px;background:var(--navy);color:#fff;padding:16px 32px;border-radius:var(--rb);font-size:1.1rem;font-weight:600;text-decoration:none;text-align:center;display:block;transition:background .25s}
+.d-cta:hover{background:var(--gold)}
+
+/* ── Page Hero ── */
+.ph{padding:160px 40px 100px;background:linear-gradient(135deg,var(--navy) 0%,#2a4f8a 100%);position:relative;overflow:hidden}
+.ph::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 80% at 80% 50%,rgba(201,168,76,.12),transparent)}
+.ph-grid{max-width:900px;margin:auto;text-align:center;position:relative;z-index:1}
+.ph-bread{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.8rem;color:rgba(255,255,255,.5);margin-bottom:28px}
+.ph-bread a{color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s}
+.ph-bread a:hover{color:var(--gold)}
+.ph-bread svg{width:12px;height:12px;opacity:.4}
+.ph-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.3);color:var(--gold);font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 16px;border-radius:30px;margin-bottom:24px}
+.ph-tag span{width:6px;height:6px;background:var(--gold);border-radius:50%;flex-shrink:0}
+.ph h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:700;color:#fff;line-height:1.15;margin-bottom:20px}
+.ph h1 em{font-style:italic;color:var(--gold)}
+.ph p{font-size:1.1rem;color:rgba(255,255,255,.65);max-width:520px;margin:0 auto;line-height:1.7}
+
+/* ── Section layout ── */
+section{padding:100px 40px}
+.sec-inner{max-width:1280px;margin:auto}
+
+/* ── Contact grid ── */
+.cg{display:grid;grid-template-columns:1fr 1.3fr;gap:64px;align-items:start}
+
+/* ── Info column ── */
+.ci-head{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:var(--navy);line-height:1.25;margin-bottom:8px}
+.ci-sub{font-size:.95rem;color:var(--muted);margin-bottom:48px;line-height:1.6}
+
+.ci-block{margin-bottom:36px}
+.ci-block-title{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.ci-row{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid rgba(27,58,107,.07)}
+.ci-row:last-child{border-bottom:none}
+.ci-ico{width:40px;height:40px;border-radius:12px;background:rgba(27,58,107,.06);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ci-ico svg{width:18px;height:18px;color:var(--navy)}
+.ci-txt strong{display:block;font-size:.9rem;font-weight:600;color:var(--text);margin-bottom:2px}
+.ci-txt span{font-size:.85rem;color:var(--muted);line-height:1.5}
+
+/* ── Hours ── */
+.hours-grid{display:grid;gap:0}
+.hours-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(27,58,107,.06);font-size:.88rem}
+.hours-row:last-child{border-bottom:none}
+.hours-row .day{color:var(--text);font-weight:500}
+.hours-row .time{color:var(--navy);font-weight:600}
+.hours-row.closed .time{color:var(--muted);font-weight:400}
+
+/* ── Urgency badge ── */
+.urgency{background:linear-gradient(135deg,rgba(201,168,76,.1),rgba(201,168,76,.05));border:1px solid rgba(201,168,76,.25);border-radius:var(--r);padding:20px 24px;display:flex;align-items:center;gap:16px;margin-top:32px}
+.urgency-dot{width:10px;height:10px;background:var(--gold);border-radius:50%;flex-shrink:0;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,.4)}50%{box-shadow:0 0 0 8px rgba(201,168,76,0)}}
+.urgency-txt strong{display:block;font-size:.9rem;font-weight:700;color:var(--navy);margin-bottom:2px}
+.urgency-txt span{font-size:.82rem;color:var(--muted)}
+.urgency-tel{font-size:1.05rem;font-weight:700;color:var(--navy);text-decoration:none;margin-left:auto;white-space:nowrap;transition:color .2s}
+.urgency-tel:hover{color:var(--gold)}
+
+/* ── Form column ── */
+.cf-wrap{background:#fff;border-radius:24px;padding:48px;box-shadow:var(--shadow-lg);border:1px solid rgba(27,58,107,.05)}
+.cf-head{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--navy);margin-bottom:6px}
+.cf-sub{font-size:.9rem;color:var(--muted);margin-bottom:36px}
+
+.fg{position:relative;margin-bottom:24px}
+.fg label{position:absolute;left:18px;top:16px;font-size:.88rem;color:var(--muted);pointer-events:none;transition:top .2s,font-size .2s,color .2s,letter-spacing .2s;z-index:1}
+.fg input,.fg textarea,.fg select{width:100%;padding:22px 18px 8px;border:1.5px solid rgba(27,58,107,.15);border-radius:12px;font-family:'Inter',sans-serif;font-size:.92rem;color:var(--text);background:#fff;outline:none;transition:border-color .25s,box-shadow .25s;appearance:none}
+.fg textarea{resize:vertical;min-height:130px}
+.fg select{cursor:pointer}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(27,58,107,.08)}
+.fg input:focus~label,.fg input:not(:placeholder-shown)~label,
+.fg textarea:focus~label,.fg textarea:not(:placeholder-shown)~label{top:7px;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.fg select~label{top:7px;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+.cf-check{display:flex;align-items:flex-start;gap:12px;margin-bottom:28px}
+.cf-check input[type=checkbox]{width:18px;height:18px;flex-shrink:0;accent-color:var(--navy);cursor:pointer;margin-top:2px}
+.cf-check label{font-size:.82rem;color:var(--muted);line-height:1.5;cursor:pointer}
+.cf-check a{color:var(--navy);text-decoration:underline}
+
+.cf-submit{width:100%;padding:18px;background:var(--navy);color:#fff;border:none;border-radius:var(--rb);font-family:'Inter',sans-serif;font-size:1rem;font-weight:600;letter-spacing:.04em;cursor:none;transition:background .25s,transform .2s,box-shadow .25s;display:flex;align-items:center;justify-content:center;gap:10px}
+.cf-submit:hover{background:var(--gold);transform:scale(1.01);box-shadow:0 8px 32px rgba(201,168,76,.3)}
+.cf-submit svg{width:18px;height:18px;transition:transform .3s}
+.cf-submit:hover svg{transform:translateX(4px)}
+
+.cf-note{font-size:.75rem;color:var(--muted);text-align:center;margin-top:16px;line-height:1.5}
+.cf-note svg{width:12px;height:12px;display:inline;vertical-align:middle;margin-right:4px;color:var(--gold)}
+
+/* ── Success message ── */
+#cf-success{display:none;text-align:center;padding:48px 24px}
+#cf-success .s-ico{width:64px;height:64px;background:linear-gradient(135deg,#d4edda,#c3e6cb);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px}
+#cf-success .s-ico svg{width:30px;height:30px;color:#155724}
+#cf-success h3{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--navy);margin-bottom:12px}
+#cf-success p{font-size:.92rem;color:var(--muted);line-height:1.7}
+
+/* ── Map section ── */
+.map-sec{background:#fff;border-top:1px solid rgba(27,58,107,.06);border-bottom:1px solid rgba(27,58,107,.06);padding:0}
+.map-wrap{position:relative;width:100%;height:440px;overflow:hidden}
+.map-wrap iframe{width:100%;height:100%;border:0;display:block;filter:saturate(.9) contrast(1.02)}
+
+/* ── Offices alt ── */
+.offices{padding:80px 40px}
+.offices-inner{max-width:1280px;margin:auto}
+.offices-title{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--navy);text-align:center;margin-bottom:12px}
+.offices-sub{text-align:center;color:var(--muted);font-size:.95rem;margin-bottom:56px}
+.offices-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.office-card{background:#fff;border-radius:var(--r);padding:36px;border:1px solid rgba(27,58,107,.08);box-shadow:var(--shadow);transition:transform .3s var(--ease),box-shadow .3s}
+.office-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.oc-badge{display:inline-flex;align-items:center;gap:6px;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.oc-badge::before{content:'';width:20px;height:2px;background:var(--gold);border-radius:2px}
+.oc-name{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--navy);margin-bottom:16px}
+.oc-info{display:flex;flex-direction:column;gap:10px}
+.oc-line{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;color:var(--muted)}
+.oc-line svg{width:15px;height:15px;color:var(--navy);flex-shrink:0;margin-top:2px}
+.oc-primary{border-top:3px solid var(--gold)}
+
+/* ── Partners ── */
+.partners{padding:72px 40px;background:var(--cream);border-top:1px solid rgba(27,58,107,.07);border-bottom:1px solid rgba(27,58,107,.07);text-align:center}
+.partners-inner{max-width:960px;margin:auto}
+.partners h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--navy);margin-bottom:12px}
+.partners p{color:var(--muted);font-size:.95rem;margin-bottom:44px}
+.partners-logos{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.p-logo{font-family:'Playfair Display',serif;font-size:.92rem;font-weight:700;color:var(--navy);letter-spacing:.04em;padding:11px 26px;border:1.5px solid rgba(27,58,107,.14);border-radius:30px;transition:border-color .25s,background .25s,color .25s}
+.p-logo:hover{border-color:var(--gold);background:rgba(201,168,76,.06);color:var(--navy)}
+
+/* ── Footer ── */
+footer{background:var(--navy);color:rgba(255,255,255,.6);padding:60px 40px 32px}
+.ft-grid{max-width:1280px;margin:auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.1)}
+.ft-brand{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.ft-brand-dot{width:24px;height:24px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.55rem;font-weight:700;color:#fff;letter-spacing:.05em}
+.ft-desc{font-size:.85rem;line-height:1.7;margin-bottom:20px}
+.ft-social{display:flex;gap:10px}
+.ft-social a{width:36px;height:36px;background:rgba(255,255,255,.08);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .2s;text-decoration:none}
+.ft-social a:hover{background:var(--gold)}
+.ft-social svg{width:16px;height:16px;color:#fff}
+.ft-col h4{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.ft-col a{display:block;font-size:.88rem;color:rgba(255,255,255,.78);text-decoration:none;margin-bottom:8px;transition:color .2s}
+.ft-col a:hover{color:var(--gold)}
+.ft-bottom{max-width:1280px;margin:auto;padding-top:28px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:.8rem}
+.ft-bottom a{color:rgba(255,255,255,.55);text-decoration:none;transition:color .2s}
+.ft-bottom a:hover{color:var(--gold)}
+
+/* ── Responsive ── */
+@media(max-width:1024px){.cg{grid-template-columns:1fr;gap:48px}.offices-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){
+  section{padding:72px 24px}
+  .nav-i{padding:0 24px}
+  .n-links{display:none}
+  .n-burger{display:flex}
+  .ph{padding:140px 24px 80px}
+  .cf-wrap{padding:32px 24px}
+  .fg-row{grid-template-columns:1fr}
+  .offices{padding:64px 24px}
+  .offices-grid{grid-template-columns:1fr}
+  .ft-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .ft-bottom{flex-direction:column;gap:8px;text-align:center}
+  .map-wrap{height:320px}
+  #cur{display:none}
+  #btt{bottom:20px;right:20px}
+}
+@media(max-width:480px){.ft-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="pbar"></div>
+<button id="btt" title="Haut de page">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- Nav -->
+<nav id="nav">
+  <div class="nav-i">
+    <a href="index.html" class="n-logo">
+      <span class="n-logo-accent">M&A</span>
+      Moreau <span style="opacity:.4;margin:0 4px">&</span> Associés
+    </a>
+    <ul class="n-links">
+      <li><a href="index.html#domaines">Domaines</a></li>
+      <li><a href="equipe.html">L'équipe</a></li>
+      <li><a href="index.html#avis">Avis clients</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><a href="contact.html" class="n-cta">Prendre rendez-vous</a></li>
+    </ul>
+    <div class="n-burger" id="burger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Drawer -->
+<div id="drawer">
+  <ul class="d-links">
+    <li><a href="index.html#domaines">Domaines</a></li>
+    <li><a href="equipe.html">L'équipe</a></li>
+    <li><a href="index.html#avis">Avis clients</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="d-cta">Prendre rendez-vous</a>
+</div>
+
+<!-- Page Hero -->
+<div class="ph">
+  <div class="ph-grid">
+    <div class="ph-bread">
+      <a href="index.html">Accueil</a>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      <span>Contact</span>
+    </div>
+    <div class="ph-tag"><span></span>Disponibles 6j/7</div>
+    <h1>Parlons de votre <em>situation</em></h1>
+    <p>Prenez rendez-vous avec l'un de nos avocats. Nous vous répondons sous 24 heures ouvrées.</p>
+  </div>
+</div>
+
+<!-- Main contact section -->
+<section>
+  <div class="sec-inner">
+    <div class="cg">
+
+      <!-- Info column -->
+      <div class="ci">
+        <div class="ci-head">Nos coordonnées</div>
+        <p class="ci-sub">Retrouvez-nous à Paris 8e, à deux pas des Champs-Élysées. Consultations sur rendez-vous uniquement.</p>
+
+        <div class="ci-block">
+          <div class="ci-block-title">Adresse & accès</div>
+          <div class="ci-row">
+            <div class="ci-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="ci-txt">
+              <strong>Siège social</strong>
+              <span>48 Avenue des Champs-Élysées<br>75008 Paris, France</span>
+            </div>
+          </div>
+          <div class="ci-row">
+            <div class="ci-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div class="ci-txt">
+              <strong>Accès transport</strong>
+              <span>Métro 1 — George V (2 min)<br>Parking Haussmann disponible</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ci-block">
+          <div class="ci-block-title">Téléphone & email</div>
+          <div class="ci-row">
+            <div class="ci-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.37 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6.29 6.29l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div class="ci-txt">
+              <strong>Standard</strong>
+              <span>+33 (0)1 42 86 55 00</span>
+            </div>
+          </div>
+          <div class="ci-row">
+            <div class="ci-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="ci-txt">
+              <strong>Email</strong>
+              <span>contact@moreau-associes.fr</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ci-block">
+          <div class="ci-block-title">Horaires d'ouverture</div>
+          <div class="hours-grid">
+            <div class="hours-row"><span class="day">Lundi</span><span class="time">09:00 – 19:00</span></div>
+            <div class="hours-row"><span class="day">Mardi</span><span class="time">09:00 – 19:00</span></div>
+            <div class="hours-row"><span class="day">Mercredi</span><span class="time">09:00 – 19:00</span></div>
+            <div class="hours-row"><span class="day">Jeudi</span><span class="time">09:00 – 19:00</span></div>
+            <div class="hours-row"><span class="day">Vendredi</span><span class="time">09:00 – 18:00</span></div>
+            <div class="hours-row"><span class="day">Samedi</span><span class="time">09:00 – 13:00</span></div>
+            <div class="hours-row closed"><span class="day">Dimanche</span><span class="time">Fermé</span></div>
+          </div>
+        </div>
+
+        <div class="urgency">
+          <div class="urgency-dot"></div>
+          <div class="urgency-txt">
+            <strong>Urgence juridique ?</strong>
+            <span>Ligne directe disponible 24h/24</span>
+          </div>
+          <a href="tel:+33142865501" class="urgency-tel">+33 (0)1 42 86 55 01</a>
+        </div>
+      </div>
+
+      <!-- Form column -->
+      <div class="cf-wrap" id="cf-wrap">
+        <div id="cf-form-inner">
+          <div class="cf-head">Envoyer un message</div>
+          <p class="cf-sub">Première consultation gratuite pour toute nouvelle affaire.</p>
+
+          <form id="cf" novalidate>
+            <div class="fg-row">
+              <div class="fg">
+                <input type="text" id="fn" name="prenom" placeholder=" " autocomplete="given-name"/>
+                <label for="fn">Prénom</label>
+              </div>
+              <div class="fg">
+                <input type="text" id="ln" name="nom" placeholder=" " autocomplete="family-name"/>
+                <label for="ln">Nom</label>
+              </div>
+            </div>
+            <div class="fg">
+              <input type="email" id="em" name="email" placeholder=" " autocomplete="email"/>
+              <label for="em">Adresse email</label>
+            </div>
+            <div class="fg">
+              <input type="tel" id="tel" name="telephone" placeholder=" " autocomplete="tel"/>
+              <label for="tel">Téléphone</label>
+            </div>
+            <div class="fg">
+              <select id="dom" name="domaine">
+                <option value="" disabled selected></option>
+                <option value="droit-civil">Droit civil & familial</option>
+                <option value="droit-penal">Droit pénal</option>
+                <option value="droit-affaires">Droit des affaires</option>
+                <option value="droit-immo">Droit immobilier</option>
+                <option value="droit-travail">Droit du travail</option>
+                <option value="droit-succession">Successions & patrimoine</option>
+                <option value="autre">Autre / Je ne sais pas</option>
+              </select>
+              <label for="dom">Domaine juridique</label>
+            </div>
+            <div class="fg">
+              <textarea id="msg" name="message" placeholder=" "></textarea>
+              <label for="msg">Décrivez votre situation</label>
+            </div>
+            <div class="cf-check">
+              <input type="checkbox" id="rgpd" name="rgpd"/>
+              <label for="rgpd">J'accepte que mes données soient traitées conformément à la <a href="#">politique de confidentialité</a> du cabinet.</label>
+            </div>
+            <button type="submit" class="cf-submit">
+              Envoyer ma demande
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+            <p class="cf-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Vos données sont sécurisées et confidentielles. Réponse sous 24h ouvrées.
+            </p>
+          </form>
+        </div>
+
+        <div id="cf-success">
+          <div class="s-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3>Message bien reçu</h3>
+          <p>Merci pour votre confiance. L'un de nos avocats vous contactera dans les plus brefs délais, et au plus tard sous 24 heures ouvrées.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Map -->
+<div class="map-sec">
+  <div class="map-wrap">
+    <iframe
+      src="https://www.openstreetmap.org/export/embed.html?bbox=2.2930%2C48.8665%2C2.3110%2C48.8745&amp;layer=mapnik&amp;marker=48.8706%2C2.3018"
+      loading="lazy"
+      title="Cabinet Moreau &amp; Associés — 48 Av. des Champs-Élysées, 75008 Paris"
+      allowfullscreen
+    ></iframe>
+  </div>
+</div>
+
+<!-- Offices -->
+<section class="offices">
+  <div class="offices-inner">
+    <h2 class="offices-title">Nos bureaux</h2>
+    <p class="offices-sub">Trois implantations en Île-de-France pour vous accompagner au plus près</p>
+    <div class="offices-grid">
+      <div class="office-card oc-primary" id="oc1">
+        <div class="oc-badge">Siège principal</div>
+        <div class="oc-name">Paris 8e — Champs-Élysées</div>
+        <div class="oc-info">
+          <div class="oc-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>48 Avenue des Champs-Élysées, 75008 Paris</span>
+          </div>
+          <div class="oc-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.37 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6.29 6.29l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>+33 (0)1 42 86 55 00</span>
+          </div>
+          <div class="oc-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Lun–Ven 9h–19h · Sam 9h–13h</span>
+          </div>
+        </div>
+      </div>
+      <div class="office-card" id="oc2">
+        <div class="oc-badge">Antenne</div>
+        <div class="oc-name">La Défense</div>
+        <div class="oc-info">
+          <div class="oc-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Tour Areva, 1 place Jean Millier, 92400 Courbevoie</span>
+          </div>
+          <div class="oc-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.37 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6.29 6.29l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>+33 (0)1 47 66 12 34</span>
+          </div>
+          <div class="oc-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Lun–Ven 9h–18h</span>
+          </div>
+        </div>
+      </div>
+      <div class="office-card" id="oc3">
+        <div class="oc-badge">Antenne</div>
+        <div class="oc-name">Versailles</div>
+        <div class="oc-info">
+          <div class="oc-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>12 Rue du Maréchal Joffre, 78000 Versailles</span>
+          </div>
+          <div class="oc-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.37 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6.29 6.29l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>+33 (0)1 39 50 28 00</span>
+          </div>
+          <div class="oc-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Mar, Jeu 9h–18h</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Partners -->
+<div class="partners">
+  <div class="partners-inner">
+    <h2>Ils nous font confiance</h2>
+    <p>Le Cabinet Moreau & Associés est partenaire de grands groupes et institutions</p>
+    <div class="partners-logos">
+      <div class="p-logo">BNP Paribas</div>
+      <div class="p-logo">Société Générale</div>
+      <div class="p-logo">Vinci</div>
+      <div class="p-logo">LVMH</div>
+      <div class="p-logo">Total Energies</div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="ft-grid">
+    <div>
+      <div class="ft-brand"><span class="ft-brand-dot">M&A</span>Moreau & Associés</div>
+      <p class="ft-desc">Cabinet d'avocats à Paris, spécialisé dans la défense des particuliers et des entreprises depuis 1998.</p>
+      <div class="ft-social">
+        <a href="#" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="#" title="Twitter/X">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h4>Navigation</h4>
+      <a href="index.html">Accueil</a>
+      <a href="index.html#domaines">Nos domaines</a>
+      <a href="equipe.html">L'équipe</a>
+      <a href="index.html#avis">Témoignages</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="ft-col">
+      <h4>Domaines</h4>
+      <a href="#">Droit civil</a>
+      <a href="#">Droit pénal</a>
+      <a href="#">Droit des affaires</a>
+      <a href="#">Droit immobilier</a>
+      <a href="#">Droit du travail</a>
+      <a href="#">Successions</a>
+    </div>
+    <div class="ft-col">
+      <h4>Contact</h4>
+      <a href="tel:+33142865500">+33 (0)1 42 86 55 00</a>
+      <a href="mailto:contact@moreau-associes.fr">contact@moreau-associes.fr</a>
+      <a href="#">48 Av. des Champs-Élysées<br>75008 Paris</a>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <span>© 2025 Cabinet Moreau & Associés. Tous droits réservés.</span>
+    <div style="display:flex;gap:20px">
+      <a href="#">Mentions légales</a>
+      <a href="#">Confidentialité</a>
+      <a href="#">Barèmes honoraires</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* ── Custom cursor ── */
+const cur = document.getElementById('cur');
+window.addEventListener('mousemove', e => {
+  gsap.to(cur, {x: e.clientX, y: e.clientY, duration: .12, ease:'power2.out'});
+});
+document.querySelectorAll('a,button,[class*=card],select,input,textarea,.urgency-tel').forEach(el => {
+  el.addEventListener('mouseenter', () => cur.classList.add('hov'));
+  el.addEventListener('mouseleave', () => cur.classList.remove('hov'));
+});
+
+/* ── Progress bar + back to top ── */
+const pbar = document.getElementById('pbar');
+const btt = document.getElementById('btt');
+window.addEventListener('scroll', () => {
+  const s = window.scrollY;
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  pbar.style.width = (s / h * 100) + '%';
+  btt.classList.toggle('vis', s > 400);
+});
+btt.addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
+
+/* ── Nav scroll state ── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scroll', window.scrollY > 20));
+
+/* ── Mobile drawer ── */
+const burger = document.getElementById('burger');
+const drawer = document.getElementById('drawer');
+let dOpen = false;
+burger.addEventListener('click', () => {
+  dOpen = !dOpen;
+  drawer.classList.toggle('open', dOpen);
+  const spans = burger.querySelectorAll('span');
+  if (dOpen) {
+    gsap.to(spans[0], {y: 7, rotation: 45, duration: .3});
+    gsap.to(spans[1], {opacity: 0, duration: .2});
+    gsap.to(spans[2], {y: -7, rotation: -45, duration: .3});
+  } else {
+    gsap.to(spans, {y: 0, rotation: 0, opacity: 1, duration: .3});
+  }
+});
+drawer.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    dOpen = false;
+    drawer.classList.remove('open');
+    const spans = burger.querySelectorAll('span');
+    gsap.to(spans, {y: 0, rotation: 0, opacity: 1, duration: .3});
+  });
+});
+
+/* ── Hero title line animation ── */
+document.querySelectorAll('.ph h1').forEach(h => {
+  const html = h.innerHTML;
+  const parts = html.split(/<br\s*\/?>/i);
+  h.innerHTML = parts.map(p => `<span class="lw" style="display:block;overflow:hidden"><span class="li" style="display:block">${p}</span></span>`).join('');
+  gsap.from(h.querySelectorAll('.li'), {
+    y: '110%', opacity: 0, duration: 1, ease: 'power3.out', stagger: .12, delay: .3
+  });
+});
+
+gsap.from('.ph-tag', {y: 20, opacity: 0, duration: .8, delay: .1, ease: 'power3.out'});
+gsap.from('.ph p', {y: 20, opacity: 0, duration: .8, delay: .6, ease: 'power3.out'});
+gsap.from('.ph-bread', {y: 10, opacity: 0, duration: .6, ease: 'power2.out'});
+
+/* ── Contact info blocks ── */
+gsap.from('.ci-head,.ci-sub', {
+  y: 32, opacity: 0, duration: .8, ease: 'power3.out', stagger: .1,
+  scrollTrigger: {trigger: '.ci', start: 'top 80%'}
+});
+gsap.from('.ci-block', {
+  y: 24, opacity: 0, duration: .7, ease: 'power3.out', stagger: .15,
+  scrollTrigger: {trigger: '.ci-block', start: 'top 85%'}
+});
+gsap.from('.urgency', {
+  y: 20, opacity: 0, duration: .7, ease: 'power3.out',
+  scrollTrigger: {trigger: '.urgency', start: 'top 88%'}
+});
+
+/* ── Form slide in ── */
+gsap.from('.cf-wrap', {
+  x: 40, opacity: 0, duration: 1, ease: 'power3.out',
+  scrollTrigger: {trigger: '.cf-wrap', start: 'top 80%'}
+});
+
+/* ── Map section ── */
+gsap.from('.map-wrap', {
+  opacity: 0, duration: .8,
+  scrollTrigger: {trigger: '.map-wrap', start: 'top 85%'}
+});
+
+/* ── Office cards ── */
+gsap.from('#oc1,#oc2,#oc3', {
+  y: 40, opacity: 0, duration: .8, ease: 'power3.out', stagger: .15,
+  scrollTrigger: {trigger: '.offices-grid', start: 'top 80%'}
+});
+
+/* ── Partners ── */
+gsap.from('.partners h2,.partners p', {
+  y: 24, opacity: 0, duration: .8, ease: 'power3.out', stagger: .12,
+  scrollTrigger: {trigger: '.partners', start: 'top 80%'}
+});
+gsap.from('.p-logo', {
+  y: 16, opacity: 0, duration: .6, ease: 'power2.out', stagger: .08,
+  scrollTrigger: {trigger: '.partners-logos', start: 'top 85%'}
+});
+
+/* ── Form submit ── */
+document.getElementById('cf').addEventListener('submit', e => {
+  e.preventDefault();
+  const form = document.getElementById('cf-form-inner');
+  const success = document.getElementById('cf-success');
+  gsap.to(form, {opacity: 0, y: -20, duration: .4, ease:'power2.in', onComplete: () => {
+    form.style.display = 'none';
+    success.style.display = 'block';
+    gsap.from(success, {opacity: 0, y: 20, duration: .6, ease:'power3.out'});
+  }});
+});
+</script>
+</body>
+</html>

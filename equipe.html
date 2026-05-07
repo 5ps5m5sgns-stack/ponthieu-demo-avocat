@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>L'Équipe — Moreau &amp; Associés</title>
+  <meta name="description" content="Découvrez les avocats associés du cabinet Moreau &amp; Associés : Élodie Moreau, Thomas Renard, Claire Dupont et Antoine Leblanc."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --cream:#FAFAF7;--navy:#1B3A6B;--navy-d:#142d52;
+      --gold:#C9A84C;--gold-l:#d4b660;
+      --white:#FFFFFF;--ink:#1a1a2e;--mid:#5a6070;--soft:#9098a8;
+      --border:rgba(27,58,107,.08);
+      --r:16px;--rb:50px;
+      --ease:cubic-bezier(.25,.46,.45,.94);--eout:cubic-bezier(.16,1,.3,1);
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+    body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;}
+    a{text-decoration:none;color:inherit;}
+    ul{list-style:none;}
+    button{font-family:inherit;cursor:pointer;border:none;background:none;}
+
+    /* NAV */
+    #nav{position:fixed;top:0;left:0;width:100%;z-index:800;padding:20px 72px;display:flex;align-items:center;justify-content:space-between;background:rgba(250,250,247,.97);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 1px 0 rgba(27,58,107,.07);transition:padding .4s var(--ease);}
+    .n-logo{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;letter-spacing:.02em;color:var(--navy);}
+    .n-logo em{font-style:normal;color:var(--gold);}
+    .n-links{display:flex;gap:40px;}
+    .n-links a{font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);position:relative;transition:color .3s;}
+    .n-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .35s var(--ease);}
+    .n-links a:hover{color:var(--navy);}
+    .n-links a:hover::after,.n-links a.active::after{width:100%;}
+    .n-links a.active{color:var(--navy);font-weight:600;}
+    .n-cta{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);background:var(--gold);padding:12px 28px;border-radius:var(--rb);transition:background .3s,transform .3s,box-shadow .3s;}
+    .n-cta:hover{background:var(--gold-l);transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,168,76,.3);}
+    .n-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+    .n-burger span{display:block;width:24px;height:1.5px;background:var(--navy);transition:.35s var(--ease);}
+
+    /* DRAWER */
+    #drawer{position:fixed;inset:0;background:var(--navy);z-index:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s;}
+    #drawer.o{opacity:1;visibility:visible;}
+    #drawer a{font-family:'Playfair Display',serif;font-size:2.4rem;font-style:italic;color:rgba(255,255,255,.6);transition:color .3s;}
+    #drawer a:hover{color:var(--gold);}
+
+    /* SHARED */
+    .wrap{max-width:1240px;margin:0 auto;padding:0 72px;}
+    .tag{display:inline-block;font-size:.63rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border-left:2px solid var(--gold);padding-left:12px;}
+    .h2{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,4.2vw,3.4rem);font-weight:700;line-height:1.1;color:var(--navy);margin-top:14px;}
+    .h2 em{font-style:italic;color:var(--gold);}
+    .h2 .lw{display:block;overflow:hidden;}
+    .h2 .li{display:block;}
+
+    /* PAGE HERO */
+    .pg-hero{padding:160px 0 100px;background:var(--navy);position:relative;overflow:hidden;}
+    .pg-hero-deco{position:absolute;top:-60px;right:-40px;font-family:'Playfair Display',serif;font-size:28vw;font-weight:900;color:rgba(255,255,255,.025);line-height:1;pointer-events:none;user-select:none;}
+    .pg-hero-stripe{position:absolute;bottom:0;left:0;width:100%;height:3px;background:linear-gradient(to right,var(--gold),transparent);}
+    .pg-eyebrow{font-size:.63rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+    .pg-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:900;color:var(--white);line-height:1.0;letter-spacing:-.02em;}
+    .pg-title em{font-style:italic;color:var(--gold);}
+    .pg-sub{font-size:1.05rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.9;max-width:520px;margin-top:24px;}
+    .pg-breadcrumb{display:flex;align-items:center;gap:10px;margin-top:48px;}
+    .pg-breadcrumb a{font-size:.7rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);transition:color .3s;}
+    .pg-breadcrumb a:hover{color:var(--gold);}
+    .pg-breadcrumb span{font-size:.7rem;color:rgba(255,255,255,.2);}
+    .pg-breadcrumb strong{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65);}
+
+    /* TEAM FULL PROFILES */
+    #profiles{padding:128px 0;background:var(--cream);}
+
+    .profile-card{display:grid;grid-template-columns:340px 1fr;gap:72px;align-items:start;padding:64px 0;border-bottom:1px solid rgba(27,58,107,.07);}
+    .profile-card:first-child{padding-top:0;}
+    .profile-card:last-child{border-bottom:none;}
+    .profile-card:nth-child(even){direction:rtl;}
+    .profile-card:nth-child(even) > *{direction:ltr;}
+
+    .pr-photo-wrap{position:relative;}
+    .pr-photo{aspect-ratio:3/4;background:linear-gradient(150deg,#d5dde8,#b8c4d6);border-radius:var(--r);overflow:hidden;box-shadow:0 24px 56px rgba(27,58,107,.12);}
+    .pr-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .6s var(--ease);}
+    .pr-photo-wrap:hover .pr-photo img{transform:scale(1.04);}
+    .pr-badge{position:absolute;bottom:-12px;left:24px;background:var(--gold);color:var(--navy);padding:10px 20px;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-radius:8px;box-shadow:0 8px 20px rgba(201,168,76,.25);}
+
+    .pr-content{padding-top:8px;}
+    .pr-eyebrow{font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+    .pr-name{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--navy);line-height:1.1;margin-bottom:6px;}
+    .pr-role{font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:28px;}
+    .pr-divider{width:40px;height:2px;background:var(--gold);margin-bottom:28px;opacity:.6;}
+
+    .pr-bio{font-size:.97rem;font-weight:300;color:var(--mid);line-height:1.95;margin-bottom:32px;}
+
+    .pr-specs{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:32px;}
+    .pr-spec-row{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid var(--border);}
+    .pr-spec-row:last-child{border-bottom:none;}
+    .pr-spec-icon{width:32px;height:32px;flex-shrink:0;background:rgba(201,168,76,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;}
+    .pr-spec-icon svg{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;}
+    .pr-spec-lbl{font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);width:110px;flex-shrink:0;}
+    .pr-spec-val{font-size:.88rem;font-weight:400;color:var(--navy);}
+
+    .pr-domains{display:flex;flex-wrap:wrap;gap:8px;}
+    .pr-domain-tag{font-size:.72rem;font-weight:500;letter-spacing:.08em;color:var(--navy);background:rgba(27,58,107,.07);padding:7px 16px;border-radius:50px;transition:background .3s,color .3s;}
+    .pr-domain-tag:hover{background:var(--gold);color:var(--navy);}
+
+    .pr-cta{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);background:var(--gold);padding:14px 32px;border-radius:var(--rb);transition:background .3s,transform .3s,box-shadow .3s;margin-top:32px;}
+    .pr-cta svg{width:14px;height:14px;stroke:var(--navy);fill:none;stroke-width:2;transition:transform .3s;}
+    .pr-cta:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:0 10px 28px rgba(201,168,76,.3);}
+    .pr-cta:hover svg{transform:translateX(4px);}
+
+    /* VALEURS */
+    #valeurs{padding:128px 0;background:var(--navy);position:relative;overflow:hidden;}
+    .val-bg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Playfair Display',serif;font-size:22vw;font-weight:900;color:rgba(255,255,255,.018);line-height:1;pointer-events:none;user-select:none;white-space:nowrap;}
+    .val-head{text-align:center;margin-bottom:72px;position:relative;z-index:1;}
+    .val-head .tag{color:var(--gold);}
+    .val-head .h2{color:var(--white);}
+    .val-head .h2 em{color:var(--gold);}
+    .val-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;position:relative;z-index:1;}
+    .val-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);padding:48px 36px;transition:background .4s,border-color .4s,transform .4s var(--ease);}
+    .val-card:hover{background:rgba(255,255,255,.08);border-color:rgba(201,168,76,.25);transform:translateY(-4px);}
+    .val-n{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:900;color:rgba(201,168,76,.18);line-height:1;margin-bottom:20px;}
+    .val-icon{width:44px;height:44px;border:1.5px solid rgba(201,168,76,.3);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;}
+    .val-icon svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;}
+    .val-title{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--white);margin-bottom:12px;}
+    .val-text{font-size:.87rem;font-weight:300;color:rgba(255,255,255,.45);line-height:1.8;}
+
+    /* CTA BAND */
+    #cta-band{padding:96px 0;background:var(--cream);text-align:center;}
+    .cta-band-inner{display:flex;flex-direction:column;align-items:center;gap:28px;}
+    .cta-band-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,2.8rem);font-weight:700;color:var(--navy);line-height:1.15;}
+    .cta-band-title em{font-style:italic;color:var(--gold);}
+    .cta-band-sub{font-size:1rem;font-weight:300;color:var(--mid);max-width:480px;line-height:1.9;}
+    .cta-band-btns{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center;}
+    .btn-gold{display:inline-block;position:relative;overflow:hidden;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);background:var(--gold);padding:16px 38px;border-radius:var(--rb);transition:transform .3s,box-shadow .3s;}
+    .btn-gold::before{content:'';position:absolute;inset:0;background:var(--gold-l);border-radius:var(--rb);transform:translateX(-101%);transition:transform .45s var(--ease);}
+    .btn-gold:hover::before{transform:translateX(0);}
+    .btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(201,168,76,.35);}
+    .btn-gold span{position:relative;z-index:1;}
+    .btn-ghost{display:inline-flex;align-items:center;gap:9px;font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);border:1.5px solid rgba(27,58,107,.2);padding:15px 30px;border-radius:var(--rb);transition:border-color .3s,background .3s;}
+    .btn-ghost:hover{border-color:var(--navy);background:rgba(27,58,107,.05);}
+
+    /* FOOTER */
+    footer{background:var(--navy);padding:48px 0;}
+    .ft-inner{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;}
+    .ft-logo{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--white);letter-spacing:.04em;}
+    .ft-logo em{font-style:normal;color:var(--gold);}
+    .ft-copy{font-size:.72rem;font-weight:300;color:rgba(255,255,255,.28);}
+    .ft-links{display:flex;gap:32px;}
+    .ft-links a{font-size:.72rem;color:rgba(255,255,255,.32);transition:color .3s;}
+    .ft-links a:hover{color:var(--gold);}
+
+    /* PROGRESS */
+    #pbar{position:fixed;top:0;left:0;height:2.5px;background:var(--gold);z-index:9000;width:0%;pointer-events:none;}
+
+    /* RESPONSIVE */
+    @media(max-width:1100px){
+      #nav{padding:18px 40px;}
+      .wrap{padding:0 40px;}
+      .profile-card{grid-template-columns:280px 1fr;gap:48px;}
+      .val-grid{grid-template-columns:repeat(2,1fr);}
+    }
+    @media(max-width:768px){
+      #nav{padding:14px 24px;}
+      .n-links,.n-cta{display:none;}
+      .n-burger{display:flex;}
+      .wrap{padding:0 24px;}
+      .pg-hero{padding:120px 0 72px;}
+      #profiles,#valeurs,#cta-band{padding:80px 0;}
+      .profile-card{grid-template-columns:1fr;gap:40px;direction:ltr!important;}
+      .pr-photo{aspect-ratio:4/3;}
+      .val-grid{grid-template-columns:1fr 1fr;}
+      .cta-band-btns{flex-direction:column;}
+      .ft-inner{flex-direction:column;text-align:center;}
+    }
+  </style>
+</head>
+<body>
+
+<div id="pbar"></div>
+
+<div id="drawer">
+  <a href="index.html" onclick="cd()">Accueil</a>
+  <a href="index.html#domaines" onclick="cd()">Domaines</a>
+  <a href="equipe.html" onclick="cd()">L'équipe</a>
+  <a href="contact.html" onclick="cd()">Contact</a>
+</div>
+
+<nav id="nav">
+  <a href="index.html" class="n-logo">Moreau <em>&amp;</em> Associés</a>
+  <ul class="n-links">
+    <li><a href="index.html#domaines">Domaines</a></li>
+    <li><a href="equipe.html" class="active">L'équipe</a></li>
+    <li><a href="index.html#avis">Avis clients</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="n-cta">Prendre rendez-vous</a>
+  <button class="n-burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="pg-hero">
+  <div class="pg-hero-deco">E</div>
+  <div class="pg-hero-stripe"></div>
+  <div class="wrap">
+    <p class="pg-eyebrow">Notre cabinet</p>
+    <h1 class="pg-title">L'<em>Équipe</em></h1>
+    <p class="pg-sub">Quatre avocats associés réunis par l'excellence, la rigueur et un engagement total envers chacun de leurs clients.</p>
+    <div class="pg-breadcrumb">
+      <a href="index.html">Accueil</a>
+      <span>/</span>
+      <strong>L'Équipe</strong>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILES -->
+<section id="profiles">
+  <div class="wrap">
+
+    <!-- Élodie Moreau -->
+    <div class="profile-card">
+      <div class="pr-photo-wrap">
+        <div class="pr-photo" style="background:linear-gradient(150deg,#d5dde8,#b8c4d6);">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Maître Élodie Moreau"/>
+        </div>
+        <div class="pr-badge">Associée fondatrice</div>
+      </div>
+      <div class="pr-content">
+        <div class="pr-eyebrow">Droit des Affaires &amp; Droit Fiscal</div>
+        <div class="pr-name">Maître Élodie Moreau</div>
+        <div class="pr-role">Fondatrice du Cabinet · Barreau de Paris</div>
+        <div class="pr-divider"></div>
+        <p class="pr-bio">Diplômée de l'Université Paris I Panthéon-Sorbonne et titulaire d'un LLM de la London School of Economics, Maître Moreau a exercé pendant dix ans au sein d'un cabinet international de premier rang avant de fonder Moreau &amp; Associés en 2001. Son expertise en droit des sociétés et en fiscalité d'entreprise est reconnue par ses pairs et ses clients.</p>
+        <p class="pr-bio">Elle conseille aussi bien des PME que des grands groupes dans leurs opérations de croissance, de restructuration et d'optimisation fiscale. Son approche allie pragmatisme business et rigueur juridique.</p>
+        <div class="pr-specs">
+          <div class="pr-spec-row">
+            <div class="pr-spec-icon"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+            <span class="pr-spec-lbl">Formation</span>
+            <span class="pr-spec-val">Paris I Panthéon-Sorbonne · LLM LSE</span>
+          </div>
+          <div class="pr-spec-row">
+            <div class="pr-spec-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+            <span class="pr-spec-lbl">Expérience</span>
+            <span class="pr-spec-val">23 ans au Barreau de Paris</span>
+          </div>
+          <div class="pr-spec-row">
+            <div class="pr-spec-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <span class="pr-spec-lbl">Distinctions</span>
+            <span class="pr-spec-val">Chambers Europe · Legal 500</span>
+          </div>
+          <div class="pr-spec-row">
+            <div class="pr-spec-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+            <span class="pr-spec-lbl">Langues</span>
+            <span class="pr-spec-val">Français · Anglais · Espagnol</span>
+          </div>
+        </div>
+        <div class="pr-domains">
+          <span class="pr-domain-tag">Droit des sociétés</span>
+          <span class="pr-domain-tag">Fusions &amp; acquisitions</span>
+          <span class="pr-domain-tag">Fiscalité d'entreprise</span>
+          <span class="pr-domain-tag">Contrats commerciaux</span>
+        </div>
+        <a href="contact.html" class="pr-cta">Prendre rendez-vous <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round"/></svg></a>
+      </div>
+    </div>
+
+    <!-- Thomas Renard -->
+    <div class="profile-card">
+      <div class="pr-photo-wrap">
+        <div class="pr-photo" style="background:linear-gradient(150deg,#dde8d5,#c4d6b8);">
+          <img src="https://randomuser.me/api/portraits/men/52.jpg" alt="Maître Thomas Renard"/>
+        </div>
+        <div class="pr-badge">Associé</div>
+      </div>
+      <div class="pr-content">
+        <div class="pr-eyebrow">Droit Pénal &amp; Droit Pénal des Affaires</div>
+        <div class="pr-name">Maître Thomas Renard</div>
+        <div class="pr-role">Associé · Barreau de Paris depuis 2005</div>
+        <div class="pr-divider"></div>
+        <p class="pr-bio">Ancien substitut du procureur de la République pendant six ans, Maître Renard possède une connaissance inégalée du système judiciaire pénal, tant du côté de la défense que de la poursuite. Cette double expérience lui confère une capacité d'anticipation rare dans la construction des stratégies de défense.</p>
+        <p class="pr-bio">Il intervient aussi bien dans des affaires de droit pénal général que dans des dossiers complexes de droit pénal des affaires : fraude fiscale, abus de biens sociaux, corruption et blanchiment.</p>
+        <div class="pr-specs">
+          <div class="pr-spec-row">
+            <div class="pr-spec-icon"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+            <span class="pr-spec-lbl">Formation</span>
+            <span class="pr-spec-val">Paris II Assas · Master Droit Pénal</span>
+          </div>
+          <div class="pr-spec-row">
+            <div class="pr-spec-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+            <span class="pr-spec-lbl">Expérience</span>
+            <span class="pr-spec-val">19 ans dont 6 ans parquet</span>
+          </div>
+          <div class="pr-spec-row">
+            <div class="pr-spec-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <span class="pr-spec-lbl">Distinctions</span>
+            <span class="pr-spec-val">Best Lawyers France 2024</span>
+          </div>
+          <div class="pr-spec-row">
+            <div class="pr-spec-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+            <span class="pr-spec-lbl">Langues</span>
+            <span class="pr-spec-val">Français · Anglais · Allemand</span>
+          </div>
+        </div>
+        <div class="pr-domains">
+          <span class="pr-domain-tag">Droit pénal général</span>
+          <span class="pr-domain-tag">Fraude fiscale</span>
+          <span class="pr-domain-tag">Abus de biens sociaux</span>
+          <span class="pr-domain-tag">Assistance garde à vue</span>
+        </div>
+        <a href="contact.html" class="pr-cta">Prendre rendez-vous <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round"/></svg></a>
+      </div>
+    </div>
+
+    <!-- Claire Dupont -->
+    <div class="profile-card">
+      <div class="pr-photo-wrap">
+        <div class="pr-photo" style="background:linear-gradient(150deg,#e8d5d5,#d6b8b8);">
+          <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Maître Claire Dupont"/>
+        </div>
+        <div class="pr-badge">Associée</div>
+      </div>
+      <div class="pr-content">
+        <div class="pr-eyebrow">Droit de la Famille &amp; Droit du Travail</div>
+        <div class="pr-name">Maître Claire Dupont</div>
+        <div class="pr-role">Associée · Médiatrice certifiée</div>
+        <div class="pr-divider"></div>
+        <p class="pr-bio">Médiatrice certifiée par le Centre National de la Médiation, Maître Dupont a fait de l'accompagnement humain le cœur de sa pratique. Spécialiste du droit de la famille depuis plus de quinze ans, elle guide ses clients avec empathie et fermeté dans les moments les plus délicats de leur vie personnelle.</p>
+        <p class="pr-bio">Elle intervient également en droit du travail, avec une expertise particulière dans les litiges liés au harcèlement et à la discrimination. Sa philosophie : épuiser toutes les voies amiables avant d'aller au contentieux.</p>
+        <div class="pr-specs">
+          <div class="pr-spec-row">
+            <div class="pr-spec-icon"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+            <span class="pr-spec-lbl">Formation</span>
+            <span class="pr-spec-val">Paris V · Médiatrice CNM</span>
+          </div>
+          <div class="pr-spec-row">
+            <div class="pr-spec-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+            <span class="pr-spec-lbl">Expérience</span>
+            <span class="pr-spec-val">15 ans au Barreau de Paris</span>
+          </div>
+          <div class="pr-spec-row">
+            <div class="pr-spec-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <span class="pr-spec-lbl">Distinctions</span>
+            <span class="pr-spec-val">Top 100 Avocates · Le Point 2023</span>
+          </div>
+          <div class="pr-spec-row">
+            <div class="pr-spec-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+            <span class="pr-spec-lbl">Langues</span>
+            <span class="pr-spec-val">Français · Anglais · Italien</span>
+          </div>
+        </div>
+        <div class="pr-domains">
+          <span class="pr-domain-tag">Divorce &amp; séparation</span>
+          <span class="pr-domain-tag">Garde d'enfants</span>
+          <span class="pr-domain-tag">Harcèlement au travail</span>
+          <span class="pr-domain-tag">Successions</span>
+        </div>
+        <a href="contact.html" class="pr-cta">Prendre rendez-vous <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round"/></svg></a>
+      </div>
+    </div>
+
+    <!-- Antoine Leblanc -->
+    <div class="profile-card">
+      <div class="pr-photo-wrap">
+        <div class="pr-photo" style="background:linear-gradient(150deg,#e8e4d5,#d6d0b8);">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Maître Antoine Leblanc"/>
+        </div>
+        <div class="pr-badge">Associé</div>
+      </div>
+      <div class="pr-content">
+        <div class="pr-eyebrow">Droit Immobilier &amp; Droit de la Construction</div>
+        <div class="pr-name">Maître Antoine Leblanc</div>
+        <div class="pr-role">Associé · Commission Immobilier du Barreau</div>
+        <div class="pr-divider"></div>
+        <p class="pr-bio">Membre de la Commission Immobilier du Barreau de Paris depuis 2010, Maître Leblanc est l'interlocuteur privilégié des promoteurs, investisseurs institutionnels et particuliers dans toutes leurs opérations immobilières. Son expérience couvre aussi bien la transaction que le contentieux.</p>
+        <p class="pr-bio">Son expertise en droit de la construction lui permet d'intervenir sur des chantiers complexes, de la conception à la livraison, en passant par la gestion des sinistres et des litiges avec les constructeurs.</p>
+        <div class="pr-specs">
+          <div class="pr-spec-row">
+            <div class="pr-spec-icon"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+            <span class="pr-spec-lbl">Formation</span>
+            <span class="pr-spec-val">Paris X Nanterre · Master Immobilier</span>
+          </div>
+          <div class="pr-spec-row">
+            <div class="pr-spec-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+            <span class="pr-spec-lbl">Expérience</span>
+            <span class="pr-spec-val">17 ans au Barreau de Paris</span>
+          </div>
+          <div class="pr-spec-row">
+            <div class="pr-spec-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <span class="pr-spec-lbl">Distinctions</span>
+            <span class="pr-spec-val">RICS Member · AJJI</span>
+          </div>
+          <div class="pr-spec-row">
+            <div class="pr-spec-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+            <span class="pr-spec-lbl">Langues</span>
+            <span class="pr-spec-val">Français · Anglais · Portugais</span>
+          </div>
+        </div>
+        <div class="pr-domains">
+          <span class="pr-domain-tag">Transactions immobilières</span>
+          <span class="pr-domain-tag">Baux commerciaux</span>
+          <span class="pr-domain-tag">Droit de la construction</span>
+          <span class="pr-domain-tag">Copropriété</span>
+        </div>
+        <a href="contact.html" class="pr-cta">Prendre rendez-vous <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round"/></svg></a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- VALEURS -->
+<section id="valeurs">
+  <div class="val-bg">Rigueur</div>
+  <div class="wrap">
+    <div class="val-head">
+      <p class="tag">Notre philosophie</p>
+      <h2 class="h2">Ce qui nous<br><em>définit</em></h2>
+    </div>
+    <div class="val-grid">
+      <div class="val-card">
+        <div class="val-n">01</div>
+        <div class="val-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="val-title">Rigueur</div>
+        <div class="val-text">Chaque dossier est analysé avec la plus grande précision. Aucun détail n'est laissé au hasard.</div>
+      </div>
+      <div class="val-card">
+        <div class="val-n">02</div>
+        <div class="val-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+        <div class="val-title">Réactivité</div>
+        <div class="val-text">Disponibles et réactifs, nous répondons à vos urgences juridiques dans les meilleurs délais.</div>
+      </div>
+      <div class="val-card">
+        <div class="val-n">03</div>
+        <div class="val-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+        <div class="val-title">Proximité</div>
+        <div class="val-text">Une relation humaine et personnalisée. Nous sommes à votre écoute à chaque étape.</div>
+      </div>
+      <div class="val-card">
+        <div class="val-n">04</div>
+        <div class="val-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <div class="val-title">Excellence</div>
+        <div class="val-text">23 ans d'expertise au service de vos intérêts. Un niveau d'exigence qui ne se négocie pas.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section id="cta-band">
+  <div class="wrap">
+    <div class="cta-band-inner">
+      <p class="tag">Première consultation offerte</p>
+      <h2 class="cta-band-title">Prêt à nous confier<br><em>votre dossier ?</em></h2>
+      <p class="cta-band-sub">Nos avocats sont disponibles pour vous recevoir en consultation confidentielle. Sans engagement.</p>
+      <div class="cta-band-btns">
+        <a href="contact.html" class="btn-gold"><span>Prendre rendez-vous</span></a>
+        <a href="index.html#domaines" class="btn-ghost">Voir nos domaines</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft-inner">
+      <div class="ft-logo">Moreau <em>&amp;</em> Associés</div>
+      <div class="ft-copy">© 2026 Moreau &amp; Associés — Tous droits réservés</div>
+      <div class="ft-links">
+        <a href="index.html#domaines">Domaines</a>
+        <a href="equipe.html">L'équipe</a>
+        <a href="index.html#avis">Avis</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Progress */
+  const pbar = document.getElementById('pbar');
+  window.addEventListener('scroll', () => {
+    const s = window.scrollY, t = document.documentElement.scrollHeight - window.innerHeight;
+    pbar.style.width = (s/t*100)+'%';
+  }, {passive:true});
+
+  /* Burger */
+  const burger = document.getElementById('burger');
+  const drawer = document.getElementById('drawer');
+  let dOpen = false;
+  burger.addEventListener('click', () => { dOpen = !dOpen; drawer.classList.toggle('o', dOpen); });
+  function cd() { dOpen = false; drawer.classList.remove('o'); }
+
+  /* Hero heading line split */
+  document.querySelectorAll('.pg-title em, .h2').forEach(el => {
+    if (el.closest('.val-head') || el.closest('.cta-band-inner')) {
+      gsap.from(el, { opacity:0, y:20, duration:.8, ease:'power3.out',
+        scrollTrigger:{trigger:el, start:'top 88%'}
+      });
+    }
+  });
+
+  /* Profile cards stagger */
+  gsap.utils.toArray('.profile-card').forEach((card, i) => {
+    const photo = card.querySelector('.pr-photo-wrap');
+    const content = card.querySelector('.pr-content');
+    gsap.from(photo, {opacity:0, x: i%2===0 ? -40 : 40, duration:1, ease:'power3.out',
+      scrollTrigger:{trigger:card, start:'top 80%'}
+    });
+    gsap.from(content, {opacity:0, x: i%2===0 ? 40 : -40, duration:1, delay:.15, ease:'power3.out',
+      scrollTrigger:{trigger:card, start:'top 80%'}
+    });
+  });
+
+  /* Values grid */
+  gsap.from('.val-card', {opacity:0, y:36, duration:.8, stagger:.1, ease:'power3.out',
+    scrollTrigger:{trigger:'.val-grid', start:'top 80%'}
+  });
+
+  /* CTA band */
+  gsap.from('.cta-band-inner > *', {opacity:0, y:24, duration:.8, stagger:.12, ease:'power3.out',
+    scrollTrigger:{trigger:'#cta-band', start:'top 82%'}
+  });
+
+  /* Val head */
+  gsap.from('.val-head > *', {opacity:0, y:20, duration:.8, stagger:.12, ease:'power3.out',
+    scrollTrigger:{trigger:'.val-head', start:'top 85%'}
+  });
+</script>
+</body>
+</html>
